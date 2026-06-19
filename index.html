@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Súmate al Bachillerato de Doble Titulación Gonzaga. Registro de egresados, profesionales y voluntarios." />
+  <title>Súmate al Gonzaga · Registro de colaboradores</title>
+
+  <!-- Open Graph (WhatsApp, Facebook, LinkedIn, etc.) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Súmate al Gonzaga · Registro de colaboradores" />
+  <meta property="og:description" content="Estamos formando técnicos para Maracaibo. Tu experiencia puede convertirse en el taller, el plano o la mentoría que un estudiante necesita. Regístrate en menos de 3 minutos." />
+  <meta property="og:image" content="og-image.png" />
+  <meta property="og:locale" content="es_VE" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Súmate al Gonzaga · Registro de colaboradores" />
+  <meta name="twitter:description" content="Estamos formando técnicos para Maracaibo. Regístrate como colaborador en menos de 3 minutos." />
+  <meta name="twitter:image" content="og-image.png" />
+
+  <!-- Tipografías: Sora (display) + Inter (cuerpo). Cargadas con preconnect para acelerar el render. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- Región para anuncios accesibles (lectores de pantalla) -->
+  <div id="liveRegion" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <div class="layout">
+    <!-- ============ COLUMNA IZQUIERDA · Identidad + stepper (firma visual) ============ -->
+    <aside class="rail" aria-hidden="false">
+      <div class="rail__inner">
+        <header class="brand">
+          <span class="brand__mark" aria-hidden="true">G</span>
+          <div class="brand__text">
+            <p class="brand__eyebrow">Bachillerato de Doble Titulación</p>
+            <h1 class="brand__name">Gonzaga</h1>
+          </div>
+        </header>
+
+        <p class="rail__lead">
+          Estamos formando técnicos para Maracaibo. Tu experiencia puede convertirse
+          en el taller, el plano o la mentoría que un estudiante necesita.
+        </p>
+
+        <!-- Stepper vertical (se transforma en barra superior en móvil vía CSS) -->
+        <nav class="stepper" aria-label="Progreso del formulario">
+          <ol class="stepper__list" id="stepper"></ol>
+        </nav>
+
+        <footer class="rail__foot">
+          <span class="rail__clock" aria-hidden="true">⏱</span>
+          <span>Tiempo estimado: menos de 3 minutos</span>
+        </footer>
+      </div>
+    </aside>
+
+    <!-- ============ COLUMNA DERECHA · Formulario ============ -->
+    <main class="stage">
+      <!-- Barra de progreso compacta (visible sobre todo en móvil) -->
+      <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Progreso del registro">
+        <div class="progress__bar" id="progressBar"></div>
+      </div>
+
+      <form id="form" class="form" novalidate>
+
+        <!-- ---------- PASO 1 · Datos personales ---------- -->
+        <section class="step is-active" data-step="0" aria-labelledby="t-step1">
+          <div class="step__head">
+            <p class="step__count">Paso 1 de 4</p>
+            <h2 class="step__title" id="t-step1">¿Quién eres?</h2>
+            <p class="step__sub">Cuéntanos lo esencial sobre ti.</p>
+          </div>
+
+          <div class="field">
+            <label class="label" for="nombre">Nombre completo <span class="req" aria-hidden="true">*</span></label>
+            <input class="input" id="nombre" name="nombre" type="text" autocomplete="name"
+                   required minlength="3" maxlength="100"
+                   aria-required="true" aria-describedby="err-nombre" placeholder="Ej. María González Pérez" />
+            <p class="error" id="err-nombre" role="alert"></p>
+          </div>
+
+          <fieldset class="field">
+            <legend class="label">¿Eres exalumno del Gonzaga? <span class="req" aria-hidden="true">*</span></legend>
+            <div class="choices choices--row" role="radiogroup" aria-required="true" aria-describedby="err-exalumno">
+              <label class="choice">
+                <input type="radio" name="exalumno" value="Sí" required />
+                <span class="choice__box">Sí</span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="exalumno" value="No" required />
+                <span class="choice__box">No</span>
+              </label>
+            </div>
+            <p class="error" id="err-exalumno" role="alert"></p>
+          </fieldset>
+
+          <!-- Condicional: solo aparece si exalumno === "Sí" -->
+          <div class="field conditional" id="cond-promocion" hidden>
+            <label class="label" for="promocion">¿De qué promoción o año de egreso eres? <span class="req" aria-hidden="true">*</span></label>
+            <select class="input" id="promocion" name="promocion" aria-describedby="err-promocion">
+              <option value="">Selecciona un año…</option>
+            </select>
+            <p class="error" id="err-promocion" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label class="label" for="profesion">¿Cuál es tu profesión o especialidad actual? <span class="req" aria-hidden="true">*</span></label>
+            <select class="input" id="profesion" name="profesion" required aria-required="true" aria-describedby="err-profesion">
+              <option value="">Selecciona una opción…</option>
+
+              <optgroup label="Ingeniería y Tecnología">
+                <option value="ing_civil">Ingeniería Civil</option>
+                <option value="ing_mecanica">Ingeniería Mecánica</option>
+                <option value="ing_electrica">Ingeniería Eléctrica</option>
+                <option value="ing_electronica">Ingeniería Electrónica</option>
+                <option value="ing_sistemas">Ingeniería de Sistemas / Computación</option>
+                <option value="ing_software">Ingeniería de Software</option>
+                <option value="ing_industrial">Ingeniería Industrial</option>
+                <option value="ing_quimica">Ingeniería Química</option>
+                <option value="ing_petrolera">Ingeniería de Petróleo</option>
+                <option value="ing_ambiental">Ingeniería Ambiental</option>
+                <option value="ing_telecomunicaciones">Ingeniería de Telecomunicaciones</option>
+                <option value="ing_biomedica">Ingeniería Biomédica</option>
+                <option value="ing_agronomica">Ingeniería Agronómica</option>
+                <option value="ing_alimentos">Ingeniería de Alimentos</option>
+                <option value="ing_naval">Ingeniería Naval</option>
+                <option value="ing_metalurgica">Ingeniería Metalúrgica</option>
+                <option value="ing_minas">Ingeniería de Minas</option>
+                <option value="ing_geodesia">Ingeniería Geodésica</option>
+                <option value="ing_mantenimiento">Ingeniería de Mantenimiento</option>
+                <option value="ciencias_computacion">Ciencias de la Computación</option>
+                <option value="desarrollo_software">Desarrollador / Programador</option>
+                <option value="analista_datos">Analista de Datos / Ciencia de Datos</option>
+                <option value="ciberseguridad">Ciberseguridad</option>
+              </optgroup>
+
+              <optgroup label="Ciencias de la Salud">
+                <option value="medicina">Medicina</option>
+                <option value="odontologia">Odontología</option>
+                <option value="enfermeria">Enfermería</option>
+                <option value="farmacia">Farmacia</option>
+                <option value="bioanalisis">Bioanálisis</option>
+                <option value="nutricion">Nutrición y Dietética</option>
+                <option value="fisioterapia">Fisioterapia / Terapia Ocupacional</option>
+                <option value="salud_publica">Salud Pública</option>
+                <option value="medicina_veterinaria">Medicina Veterinaria</option>
+                <option value="radiologia">Radiología / Imagenología</option>
+                <option value="terapia_respiratoria">Terapia Respiratoria</option>
+                <option value="fonoaudiologia">Fonoaudiología</option>
+                <option value="optometria">Optometría</option>
+                <option value="instrumentacion_quirurgica">Instrumentación Quirúrgica</option>
+              </optgroup>
+
+              <optgroup label="Ciencias Sociales y Humanidades">
+                <option value="derecho">Derecho / Abogacía</option>
+                <option value="psicologia">Psicología</option>
+                <option value="sociologia">Sociología</option>
+                <option value="trabajo_social">Trabajo Social</option>
+                <option value="ciencias_politicas">Ciencias Políticas</option>
+                <option value="relaciones_internacionales">Relaciones Internacionales</option>
+                <option value="filosofia">Filosofía</option>
+                <option value="historia">Historia</option>
+                <option value="antropologia">Antropología</option>
+                <option value="geografia">Geografía</option>
+                <option value="teologia">Teología / Estudios Religiosos</option>
+              </optgroup>
+
+              <optgroup label="Educación">
+                <option value="educacion_preescolar">Educación Preescolar</option>
+                <option value="educacion_primaria">Educación Primaria / Básica</option>
+                <option value="educacion_secundaria">Educación Secundaria</option>
+                <option value="educacion_especial">Educación Especial</option>
+                <option value="educacion_fisica">Educación Física y Deporte</option>
+                <option value="pedagogia">Pedagogía</option>
+                <option value="orientacion">Orientación / Psicopedagogía</option>
+                <option value="docencia_universitaria">Docencia Universitaria</option>
+              </optgroup>
+
+              <optgroup label="Ciencias Económicas y Administrativas">
+                <option value="administracion">Administración de Empresas</option>
+                <option value="contaduria">Contaduría Pública</option>
+                <option value="economia">Economía</option>
+                <option value="mercadeo">Mercadeo / Marketing</option>
+                <option value="comercio_internacional">Comercio Internacional</option>
+                <option value="recursos_humanos">Recursos Humanos</option>
+                <option value="finanzas">Finanzas / Banca</option>
+                <option value="gerencia">Gerencia / Gestión Empresarial</option>
+                <option value="turismo_hoteleria">Turismo y Hotelería</option>
+                <option value="negocios_internacionales">Negocios Internacionales</option>
+                <option value="actuaria">Actuaría / Ciencias Actuariales</option>
+              </optgroup>
+
+              <optgroup label="Comunicación, Artes y Diseño">
+                <option value="comunicacion_social">Comunicación Social / Periodismo</option>
+                <option value="publicidad">Publicidad / Relaciones Públicas</option>
+                <option value="diseno_grafico">Diseño Gráfico</option>
+                <option value="diseno_industrial">Diseño Industrial</option>
+                <option value="diseno_interiores">Diseño de Interiores</option>
+                <option value="arquitectura">Arquitectura</option>
+                <option value="urbanismo">Urbanismo</option>
+                <option value="artes_plasticas">Artes Plásticas / Bellas Artes</option>
+                <option value="musica">Música</option>
+                <option value="cine_audiovisual">Cine / Producción Audiovisual</option>
+                <option value="fotografia">Fotografía</option>
+                <option value="artes_escenicas">Artes Escénicas / Teatro</option>
+                <option value="traduccion">Traducción / Interpretación</option>
+                <option value="letras_literatura">Letras / Literatura</option>
+                <option value="idiomas">Idiomas Modernos / Lenguas</option>
+                <option value="bibliotecologia">Bibliotecología / Archivología</option>
+              </optgroup>
+
+              <optgroup label="Ciencias Básicas y Agro">
+                <option value="biologia">Biología</option>
+                <option value="quimica">Química</option>
+                <option value="fisica">Física</option>
+                <option value="matematica">Matemática / Estadística</option>
+                <option value="agronomia">Agronomía</option>
+                <option value="zootecnia">Zootecnia / Producción Animal</option>
+                <option value="ciencias_ambientales">Ciencias Ambientales</option>
+                <option value="ciencias_mar">Ciencias del Mar / Biología Marina</option>
+                <option value="geologia">Geología</option>
+              </optgroup>
+
+              <optgroup label="Fuerzas Armadas y Seguridad">
+                <option value="militar">Militar / Oficial de las Fuerzas Armadas</option>
+                <option value="policia">Policía / Seguridad del Estado</option>
+                <option value="bombero_profesional">Bombero Profesional</option>
+                <option value="criminalistica">Criminalística / Ciencias Forenses</option>
+              </optgroup>
+
+              <optgroup label="Oficios Técnicos y Especializados">
+                <option value="tecnico_electricidad">Técnico Electricista</option>
+                <option value="tecnico_electronica">Técnico en Electrónica</option>
+                <option value="tecnico_mecanica">Técnico Mecánico / Mecánico Automotriz</option>
+                <option value="tecnico_refrigeracion">Técnico en Refrigeración y Aire Acondicionado</option>
+                <option value="tecnico_soldadura">Soldador / Técnico en Soldadura</option>
+                <option value="tecnico_plomeria">Plomero / Técnico en Plomería</option>
+                <option value="tecnico_construccion">Albañil / Técnico en Construcción</option>
+                <option value="tecnico_carpinteria">Carpintero / Ebanista</option>
+                <option value="tecnico_pintura">Pintor de Obra / Pintor Automotriz</option>
+                <option value="tecnico_herreria">Herrero / Cerrajero</option>
+                <option value="tecnico_informatica">Técnico en Informática / Soporte IT</option>
+                <option value="tecnico_redes">Técnico en Redes y Telecomunicaciones</option>
+                <option value="tecnico_instrumentacion">Técnico en Instrumentación</option>
+                <option value="tecnico_laboratorio">Técnico de Laboratorio</option>
+                <option value="tecnico_seguridad_industrial">Técnico en Seguridad Industrial</option>
+                <option value="tecnico_topografia">Topógrafo</option>
+                <option value="tecnico_dibujo">Dibujante Técnico / CAD</option>
+                <option value="tecnico_agropecuario">Técnico Agropecuario</option>
+              </optgroup>
+
+              <optgroup label="Oficios y Servicios Generales">
+                <option value="ama_de_casa">Ama de Casa</option>
+                <option value="conductor">Conductor / Chofer / Transportista</option>
+                <option value="cocinero_chef">Cocinero/a / Chef</option>
+                <option value="panadero_pastelero">Panadero/a / Pastelero/a</option>
+                <option value="peluquero_barbero">Peluquero/a / Barbero/a / Estilista</option>
+                <option value="costurero_sastre">Costurero/a / Sastre / Modista</option>
+                <option value="jardinero">Jardinero / Paisajista</option>
+                <option value="agricultor_ganadero">Agricultor / Ganadero</option>
+                <option value="pescador">Pescador</option>
+                <option value="artesano">Artesano/a</option>
+                <option value="obrero">Obrero / Trabajador Manual</option>
+                <option value="comerciante">Comerciante / Vendedor</option>
+                <option value="emprendedor">Emprendedor</option>
+                <option value="vigilante_seguridad">Vigilante / Seguridad Privada</option>
+                <option value="conserje_mantenimiento">Conserje / Personal de Mantenimiento</option>
+                <option value="mesonero">Mesonero/a / Camarero/a</option>
+                <option value="delivery">Repartidor / Delivery</option>
+                <option value="domestico">Servicio Doméstico</option>
+                <option value="cuidador">Cuidador/a de Personas</option>
+                <option value="lavandera_planchadora">Lavandera / Planchadora</option>
+              </optgroup>
+
+              <optgroup label="Otros">
+                <option value="jubilado_pensionado">Jubilado/a / Pensionado/a</option>
+                <option value="estudiante">Estudiante</option>
+                <option value="desempleado">Desempleado/a (en búsqueda activa)</option>
+                <option value="otro">Otro (especificar)</option>
+              </optgroup>
+            </select>
+            <p class="error" id="err-profesion" role="alert"></p>
+          </div>
+
+          <!-- Condicional: solo aparece si profesion === "otro" -->
+          <div class="field conditional" id="cond-profesion-otro" hidden>
+            <label class="label" for="profesionOtro">Especifica tu profesión <span class="req" aria-hidden="true">*</span></label>
+            <input class="input" id="profesionOtro" name="profesionOtro" type="text" maxlength="120"
+                   aria-describedby="err-profesionOtro" placeholder="Describe tu profesión o especialidad" />
+            <p class="error" id="err-profesionOtro" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label class="label" for="ocupacion">¿Cuál es tu ocupación o situación laboral actual? <span class="req" aria-hidden="true">*</span></label>
+            <select class="input" id="ocupacion" name="ocupacion" required aria-required="true" aria-describedby="err-ocupacion">
+              <option value="">Selecciona una opción…</option>
+              <optgroup label="Empleo formal">
+                <option value="empleado_publico">Empleado/a del sector público</option>
+                <option value="empleado_privado">Empleado/a del sector privado</option>
+                <option value="medio_tiempo">Empleado/a a medio tiempo</option>
+                <option value="contratado">Contratado/a a plazo fijo</option>
+                <option value="pasante">Pasante / Practicante profesional</option>
+              </optgroup>
+              <optgroup label="Trabajo independiente">
+                <option value="independiente">Independiente / Autónomo</option>
+                <option value="freelancer">Freelancer / Trabajador remoto</option>
+                <option value="empresario">Empresario/a / Dueño de negocio</option>
+                <option value="comerciante_informal">Comerciante / Vendedor informal</option>
+                <option value="trabajo_informal">Trabajo informal / Por cuenta propia</option>
+              </optgroup>
+              <optgroup label="Formación">
+                <option value="estudiante_tiempo_completo">Estudiante a tiempo completo</option>
+                <option value="estudiante_trabajador">Estudiante y trabajador</option>
+              </optgroup>
+              <optgroup label="Hogar y voluntariado">
+                <option value="dedicado_hogar">Dedicado/a al hogar</option>
+                <option value="voluntario">Voluntario/a / Servicio comunitario</option>
+              </optgroup>
+              <optgroup label="Inactivo laboral">
+                <option value="jubilado">Jubilado/a</option>
+                <option value="pensionado">Pensionado/a</option>
+                <option value="desempleado_busqueda">Desempleado/a en búsqueda activa</option>
+                <option value="desempleado_inactivo">Sin empleo actualmente</option>
+              </optgroup>
+              <option value="otro">Otro (especificar)</option>
+            </select>
+            <p class="error" id="err-ocupacion" role="alert"></p>
+          </div>
+
+          <!-- Texto libre para "Otro" en ocupación -->
+          <div class="field conditional" id="cond-ocupacion-otro" hidden>
+            <label class="label" for="ocupacionOtro">Especifica tu ocupación <span class="req" aria-hidden="true">*</span></label>
+            <input class="input" id="ocupacionOtro" name="ocupacionOtro" type="text" maxlength="120"
+                   aria-describedby="err-ocupacionOtro" placeholder="Describe tu ocupación actual" />
+            <p class="error" id="err-ocupacionOtro" role="alert"></p>
+          </div>
+
+          <div class="nav">
+            <span></span>
+            <button type="button" class="btn btn--primary" data-next>Continuar</button>
+          </div>
+        </section>
+
+        <!-- ---------- PASO 2 · Ubicación ---------- -->
+        <section class="step" data-step="1" aria-labelledby="t-step2" hidden>
+          <div class="step__head">
+            <p class="step__count">Paso 2 de 4</p>
+            <h2 class="step__title" id="t-step2">¿Dónde estás?</h2>
+            <p class="step__sub">Esto nos ayuda a coordinar visitas y apoyo remoto.</p>
+          </div>
+
+          <div class="field">
+            <label class="label" for="pais">País de residencia <span class="req" aria-hidden="true">*</span></label>
+            <select class="input" id="pais" name="pais" required aria-required="true" aria-describedby="err-pais hint-pais">
+              <option value="">Cargando países…</option>
+            </select>
+            <p class="hint" id="hint-pais"></p>
+            <p class="error" id="err-pais" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label class="label" for="estado">Estado / Provincia <span class="req" aria-hidden="true">*</span></label>
+            <select class="input" id="estado" name="estado" required aria-required="true" disabled aria-describedby="err-estado hint-estado">
+              <option value="">Selecciona primero un país</option>
+            </select>
+            <!-- Respaldo si la API de estados falla -->
+            <input class="input" id="estadoTexto" name="estadoTexto" type="text" maxlength="80"
+                   placeholder="Escribe tu estado o provincia" hidden aria-describedby="err-estado" />
+            <p class="hint" id="hint-estado"></p>
+            <p class="error" id="err-estado" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label class="label" for="ciudad">Ciudad de residencia <span class="req" aria-hidden="true">*</span></label>
+            <select class="input" id="ciudad" name="ciudad" required aria-required="true" disabled aria-describedby="err-ciudad hint-ciudad">
+              <option value="">Selecciona primero un estado</option>
+            </select>
+            <!-- Si la API de ciudades falla, este input de respaldo se activa por JS -->
+            <input class="input" id="ciudadTexto" name="ciudadTexto" type="text" maxlength="80"
+                   placeholder="Escribe tu ciudad" hidden aria-describedby="err-ciudad" />
+            <p class="hint" id="hint-ciudad"></p>
+            <p class="error" id="err-ciudad" role="alert"></p>
+          </div>
+
+          <div class="nav">
+            <button type="button" class="btn btn--ghost" data-prev>Atrás</button>
+            <button type="button" class="btn btn--primary" data-next>Continuar</button>
+          </div>
+        </section>
+
+        <!-- ---------- PASO 3 · Contacto ---------- -->
+        <section class="step" data-step="2" aria-labelledby="t-step3" hidden>
+          <div class="step__head">
+            <p class="step__count">Paso 3 de 4</p>
+            <h2 class="step__title" id="t-step3">¿Cómo te contactamos?</h2>
+            <p class="step__sub">Usaremos estos datos solo para coordinar tu colaboración.</p>
+          </div>
+
+          <div class="field">
+            <label class="label" for="whatsappNumero">WhatsApp <span class="req" aria-hidden="true">*</span></label>
+            <div class="phone">
+              <select class="input phone__code" id="whatsappCodigo" name="whatsappCodigo" aria-label="Código de país" aria-describedby="err-whatsapp">
+                <option value="">+--</option>
+              </select>
+              <input class="input phone__num" id="whatsappNumero" name="whatsappNumero" type="tel"
+                     inputmode="numeric" autocomplete="tel-national" required maxlength="15"
+                     aria-required="true" aria-describedby="err-whatsapp hint-whatsapp" placeholder="412 1234567" />
+            </div>
+            <p class="hint" id="hint-whatsapp">El código se autoselecciona según tu país. Solo escribe tu número.</p>
+            <p class="error" id="err-whatsapp" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label class="label" for="email">Correo electrónico <span class="req" aria-hidden="true">*</span></label>
+            <input class="input" id="email" name="email" type="email" autocomplete="email"
+                   required maxlength="120" aria-required="true" aria-describedby="err-email"
+                   placeholder="nombre@correo.com" />
+            <p class="error" id="err-email" role="alert"></p>
+          </div>
+
+          <div class="nav">
+            <button type="button" class="btn btn--ghost" data-prev>Atrás</button>
+            <button type="button" class="btn btn--primary" data-next>Continuar</button>
+          </div>
+        </section>
+
+        <!-- ---------- PASO 4 · Colaboración ---------- -->
+        <section class="step" data-step="3" aria-labelledby="t-step4" hidden>
+          <div class="step__head">
+            <p class="step__count">Paso 4 de 4</p>
+            <h2 class="step__title" id="t-step4">¿Cómo quieres ayudar?</h2>
+            <p class="step__sub">Marca todo lo que aplique. Después afinamos los detalles contigo.</p>
+          </div>
+
+          <fieldset class="field">
+            <legend class="label">¿En qué frente(s) quieres colaborar? <span class="req" aria-hidden="true">*</span><span class="counter" id="count-frentes" aria-hidden="true"></span></legend>
+            <div class="choices choices--grid" aria-describedby="err-frentes">
+              <!-- Inyectado por JS desde config para evitar repetición -->
+              <div id="frentesBox"></div>
+            </div>
+            <p class="error" id="err-frentes" role="alert"></p>
+          </fieldset>
+
+          <div class="field conditional" id="cond-frentes-otro" hidden>
+            <label class="label" for="frentesOtro">Especifica el otro frente <span class="req" aria-hidden="true">*</span></label>
+            <input class="input" id="frentesOtro" name="frentesOtro" type="text" maxlength="120"
+                   aria-describedby="err-frentesOtro" placeholder="¿En qué otro frente puedes aportar?" />
+            <p class="error" id="err-frentesOtro" role="alert"></p>
+          </div>
+
+          <fieldset class="field">
+            <legend class="label">¿Qué tipo de aporte puedes ofrecer? <span class="req" aria-hidden="true">*</span><span class="counter" id="count-aportes" aria-hidden="true"></span></legend>
+            <div class="choices choices--grid" aria-describedby="err-aportes">
+              <div id="aportesBox"></div>
+            </div>
+            <p class="error" id="err-aportes" role="alert"></p>
+          </fieldset>
+
+          <div class="field conditional" id="cond-aportes-otro" hidden>
+            <label class="label" for="aportesOtro">Especifica el otro aporte <span class="req" aria-hidden="true">*</span></label>
+            <input class="input" id="aportesOtro" name="aportesOtro" type="text" maxlength="120"
+                   aria-describedby="err-aportesOtro" placeholder="¿Qué otro aporte puedes ofrecer?" />
+            <p class="error" id="err-aportesOtro" role="alert"></p>
+          </div>
+
+          <fieldset class="field">
+            <legend class="label">Disponibilidad estimada <span class="req" aria-hidden="true">*</span></legend>
+            <div class="choices choices--grid" id="disponibilidadBox" role="radiogroup" aria-describedby="err-disponibilidad"></div>
+            <p class="error" id="err-disponibilidad" role="alert"></p>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend class="label">Modalidad de trabajo <span class="req" aria-hidden="true">*</span></legend>
+            <div class="choices choices--grid" id="modalidadBox" role="radiogroup" aria-describedby="err-modalidad"></div>
+            <p class="error" id="err-modalidad" role="alert"></p>
+          </fieldset>
+
+          <div class="field">
+            <label class="label" for="observaciones">Observaciones <span class="opt">(opcional)</span></label>
+            <textarea class="input input--area" id="observaciones" name="observaciones" rows="3"
+                      maxlength="600" placeholder="¿Algo más que debamos saber?"></textarea>
+            <p class="char-count" id="charCount" aria-live="polite">0 / 600</p>
+          </div>
+
+          <fieldset class="field">
+            <legend class="label">¿Deseas recibir comunicaciones del Gonzaga? <span class="req" aria-hidden="true">*</span></legend>
+            <div class="choices choices--row" role="radiogroup" aria-required="true" aria-describedby="err-comunicaciones">
+              <label class="choice">
+                <input type="radio" name="comunicaciones" value="Sí" required />
+                <span class="choice__box">Sí</span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="comunicaciones" value="No" required />
+                <span class="choice__box">No</span>
+              </label>
+            </div>
+            <p class="error" id="err-comunicaciones" role="alert"></p>
+          </fieldset>
+
+          <div class="nav">
+            <button type="button" class="btn btn--ghost" data-prev>Atrás</button>
+            <button type="submit" class="btn btn--primary" id="submitBtn">
+              <span class="btn__label">Enviar registro</span>
+              <span class="btn__spinner" aria-hidden="true"></span>
+            </button>
+          </div>
+        </section>
+      </form>
+
+      <!-- ---------- Pantalla de éxito ---------- -->
+      <section class="success" id="success" hidden aria-live="polite">
+        <div class="success__check" aria-hidden="true">
+          <svg viewBox="0 0 52 52" width="56" height="56"><circle class="success__circle" cx="26" cy="26" r="24" fill="none"/><path class="success__tick" fill="none" d="M14 27l8 8 16-18"/></svg>
+        </div>
+        <h2 class="success__title">¡Gracias por sumarte!</h2>
+        <p class="success__text">
+          Tu registro quedó guardado. El equipo del Gonzaga revisará tu información
+          y te contactará por WhatsApp o correo para los próximos pasos.
+        </p>
+        <button type="button" class="btn btn--ghost" id="resetBtn">Registrar otra persona</button>
+      </section>
+
+      <!-- ---------- Banner de error global de envío ---------- -->
+      <div class="banner banner--error" id="sendError" hidden role="alert">
+        <strong>No pudimos enviar tu registro.</strong>
+        <span id="sendErrorMsg">Revisa tu conexión e inténtalo de nuevo.</span>
+      </div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    </main>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

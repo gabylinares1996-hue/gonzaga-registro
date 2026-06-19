@@ -1,0 +1,453 @@
+/* ============================================================
+   GONZAGA · Formulario de colaboradores
+   CSS3 nativo · Mobile First · Accesible (WCAG AA)
+   ============================================================ */
+
+/* ---------- 1. Tokens de diseño ---------- */
+:root {
+  /* Paleta institucional: azul tinta + dorado Gonzaga sobre superficies claras y frías */
+  --ink:        #0E2438;  /* azul tinta profundo (texto/marca) */
+  --primary:    #15518A;  /* azul institucional (acciones) */
+  --primary-700:#0F3E6B;  /* hover */
+  --gold:       #C8932A;  /* acento dorado, uso muy puntual */
+  --surface:    #FFFFFF;
+  --bg:         #EEF2F7;  /* fondo frío claro */
+  --bg-rail:    #0E2438;  /* fondo del panel de marca */
+  --line:       #DCE3EC;  /* bordes */
+  --line-strong:#C3CEDB;
+  --text:       #1B2A3A;
+  --muted:      #5C6B7C;
+  --muted-2:    #8A98A8;
+  --success:    #157A52;
+  --success-bg: #E6F4EE;
+  --error:      #C0392B;
+  --error-bg:   #FCEDEC;
+
+  /* Tipografía */
+  --font-display: "Sora", system-ui, sans-serif;
+  --font-body:    "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono:    ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* Forma y profundidad */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 18px;
+  --shadow-sm: 0 1px 2px rgba(14,36,56,.06);
+  --shadow-md: 0 8px 24px rgba(14,36,56,.08);
+  --shadow-lg: 0 24px 60px rgba(14,36,56,.14);
+
+  /* Ritmo de espaciado */
+  --sp-1: .35rem;  --sp-2: .65rem;  --sp-3: 1rem;
+  --sp-4: 1.5rem;  --sp-5: 2.25rem; --sp-6: 3.25rem;
+
+  --ease: cubic-bezier(.22,.61,.36,1);
+}
+
+/* ---------- 2. Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+
+/* ---------- 3. Estructura general ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  min-height: 100vh;
+}
+
+/* ---------- 4. Panel de marca + stepper (firma visual) ---------- */
+.rail {
+  background: var(--bg-rail);
+  color: #E8EEF5;
+  /* Sutil malla "blueprint" que evoca el carácter técnico/industrial del bachillerato */
+  background-image:
+    linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+  position: relative;
+}
+.rail__inner {
+  padding: var(--sp-4) var(--sp-3) var(--sp-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.brand { display: flex; align-items: center; gap: .75rem; }
+.brand__mark {
+  width: 44px; height: 44px; flex: none;
+  display: grid; place-items: center;
+  font-family: var(--font-display); font-weight: 700; font-size: 1.4rem;
+  color: var(--ink); background: var(--gold);
+  border-radius: 12px; box-shadow: var(--shadow-sm);
+}
+.brand__eyebrow {
+  margin: 0; font-size: .72rem; letter-spacing: .08em;
+  text-transform: uppercase; color: #9FB3C8;
+}
+.brand__name {
+  margin: 0; font-family: var(--font-display);
+  font-size: 1.6rem; font-weight: 700; line-height: 1;
+}
+.rail__lead {
+  margin: 0; color: #B9C7D6; font-size: .95rem; max-width: 30ch;
+}
+
+/* Stepper: en móvil es horizontal y compacto */
+.stepper__list {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; gap: .5rem;
+}
+.step-dot {
+  flex: 1; display: flex; flex-direction: column; gap: .4rem;
+}
+.step-dot__bar {
+  height: 4px; border-radius: 99px; background: rgba(255,255,255,.18);
+  transition: background .35s var(--ease);
+}
+.step-dot__label {
+  font-size: .7rem; color: #8DA2B8; font-family: var(--font-mono);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.step-dot.is-active .step-dot__bar { background: var(--gold); }
+.step-dot.is-done   .step-dot__bar { background: #4E9A6E; }
+.step-dot.is-active .step-dot__label { color: #EAF1F8; }
+
+.rail__foot {
+  display: flex; align-items: center; gap: .5rem;
+  font-size: .82rem; color: #93A6BA;
+}
+
+/* ---------- 5. Escenario del formulario ---------- */
+.stage { padding: 0 0 var(--sp-5); position: relative; }
+
+.progress {
+  position: sticky; top: 0; z-index: 5;
+  height: 4px; background: var(--line);
+}
+.progress__bar {
+  height: 100%; width: 0%;
+  background: linear-gradient(90deg, var(--primary), var(--gold));
+  transition: width .45s var(--ease);
+}
+
+.form, .success { padding: var(--sp-4) var(--sp-3); max-width: 620px; margin: 0 auto; }
+
+/* ---------- 6. Pasos y transiciones ---------- */
+.step { animation: fade-up .4s var(--ease); }
+.step[hidden] { display: none; }
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.step__head { margin-bottom: var(--sp-4); }
+.step__count {
+  margin: 0 0 .35rem; font-family: var(--font-mono);
+  font-size: .78rem; letter-spacing: .05em; color: var(--gold); font-weight: 600;
+}
+.step__title {
+  margin: 0; font-family: var(--font-display);
+  font-size: clamp(1.5rem, 5vw, 1.95rem); font-weight: 700; color: var(--ink);
+  line-height: 1.15;
+}
+.step__sub { margin: .4rem 0 0; color: var(--muted); }
+
+/* ---------- 7. Campos ---------- */
+.field { margin-bottom: var(--sp-4); border: 0; padding: 0; }
+fieldset.field { min-width: 0; }
+
+.label {
+  display: block; margin-bottom: .5rem;
+  font-weight: 600; font-size: .95rem; color: var(--ink);
+}
+.req { color: var(--error); margin-left: 2px; }
+.opt { color: var(--muted-2); font-weight: 400; font-size: .85rem; }
+
+.input {
+  width: 100%; font-family: inherit; font-size: 1rem; color: var(--text);
+  background: var(--surface);
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--r-md);
+  padding: .8rem .9rem;
+  transition: border-color .18s var(--ease), box-shadow .18s var(--ease);
+}
+.input::placeholder { color: var(--muted-2); }
+.input:hover { border-color: var(--muted); }
+.input:focus-visible,
+.input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(21,81,138,.14);
+}
+.input--area { resize: vertical; min-height: 84px; line-height: 1.5; }
+
+select.input {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%235C6B7C' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right .9rem center;
+  padding-right: 2.4rem;
+}
+.input:disabled {
+  background: #F1F4F8; color: var(--muted-2); cursor: not-allowed; border-color: var(--line);
+}
+
+.hint { margin: .45rem 0 0; font-size: .82rem; color: var(--muted); }
+
+.char-count {
+  margin: .35rem 0 0;
+  font-size: .78rem;
+  color: var(--muted-2);
+  text-align: right;
+}
+
+/* Estado de error en campos */
+.field.has-error .input {
+  border-color: var(--error);
+  box-shadow: 0 0 0 4px rgba(192,57,43,.12);
+}
+.error { margin: .45rem 0 0; font-size: .83rem; color: var(--error); min-height: 0; }
+.field.has-error .error { animation: shake .3s var(--ease); }
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); } 75% { transform: translateX(4px); }
+}
+
+/* ---------- 8. Radios y checkboxes como tarjetas ---------- */
+.choices--row { display: flex; gap: .65rem; flex-wrap: wrap; }
+.choices--grid { display: grid; grid-template-columns: 1fr; gap: .6rem; }
+#frentesBox, #aportesBox, #disponibilidadBox, #modalidadBox {
+  display: grid; grid-template-columns: 1fr; gap: .6rem;
+}
+
+.choice { position: relative; display: block; cursor: pointer; }
+.choice input {
+  position: absolute; opacity: 0; width: 0; height: 0;
+}
+.choice__box {
+  display: flex; align-items: center; gap: .6rem;
+  padding: .8rem .95rem;
+  border: 1.5px solid var(--line-strong); border-radius: var(--r-md);
+  background: var(--surface); font-size: .95rem; color: var(--text);
+  transition: border-color .15s var(--ease), background .15s var(--ease), box-shadow .15s var(--ease);
+}
+.choices--row .choice { flex: 1; min-width: 110px; }
+.choices--row .choice__box { justify-content: center; font-weight: 600; }
+
+.choice:hover .choice__box { border-color: var(--primary); }
+.choice input:focus-visible + .choice__box {
+  box-shadow: 0 0 0 4px rgba(21,81,138,.16); border-color: var(--primary);
+}
+.choice input:checked + .choice__box {
+  border-color: var(--primary); background: #EEF4FB;
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+/* Marca visual (check) a la izquierda */
+.choice__box::before {
+  content: ""; flex: none; width: 20px; height: 20px;
+  border: 2px solid var(--line-strong); background: #fff;
+  transition: all .15s var(--ease);
+}
+.choice--check .choice__box::before { border-radius: 6px; }
+.choice--radio .choice__box::before { border-radius: 50%; }
+.choice input:checked + .choice__box::before {
+  border-color: var(--primary); background: var(--primary);
+  box-shadow: inset 0 0 0 3px #fff;
+}
+.choice--check input:checked + .choice__box::before {
+  background: var(--primary) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center/13px no-repeat;
+  box-shadow: none;
+}
+/* En los Sí/No de fila no mostramos el cuadrito */
+.choices--row .choice__box::before { display: none; }
+
+/* ---------- 9. Teléfono ---------- */
+.phone { display: grid; grid-template-columns: 118px 1fr; gap: .55rem; }
+.phone__code { font-family: var(--font-mono); }
+
+/* ---------- 10. Navegación entre pasos ---------- */
+.nav {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: var(--sp-3); margin-top: var(--sp-5);
+}
+
+.btn {
+  font-family: inherit; font-size: 1rem; font-weight: 600;
+  border: 1.5px solid transparent; border-radius: var(--r-md);
+  padding: .8rem 1.4rem; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  transition: transform .12s var(--ease), background .18s var(--ease), box-shadow .18s var(--ease);
+}
+.btn:active { transform: translateY(1px); }
+.btn--primary { background: var(--primary); color: #fff; box-shadow: var(--shadow-sm); }
+.btn--primary:hover { background: var(--primary-700); box-shadow: var(--shadow-md); }
+.btn--ghost { background: transparent; color: var(--primary); border-color: var(--line-strong); }
+.btn--ghost:hover { border-color: var(--primary); background: #F4F8FC; }
+.btn:focus-visible { outline: none; box-shadow: 0 0 0 4px rgba(21,81,138,.22); }
+
+/* Spinner del botón de envío */
+.btn__spinner {
+  width: 16px; height: 16px; border-radius: 50%;
+  border: 2px solid rgba(255,255,255,.4); border-top-color: #fff;
+  display: none; animation: spin .7s linear infinite;
+}
+.btn.is-loading { pointer-events: none; opacity: .85; }
+.btn.is-loading .btn__spinner { display: inline-block; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- 11. Pantalla de éxito ---------- */
+.success { text-align: center; padding-top: var(--sp-6); }
+.success[hidden] { display: none; }
+.success__check {
+  width: 84px; height: 84px; margin: 0 auto var(--sp-3);
+  display: grid; place-items: center; border-radius: 50%;
+  background: var(--success-bg);
+}
+.success__circle { stroke: var(--success); stroke-width: 2.5;
+  stroke-dasharray: 151; stroke-dashoffset: 151; animation: draw .5s var(--ease) forwards; }
+.success__tick { stroke: var(--success); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 40; stroke-dashoffset: 40; animation: draw .35s var(--ease) .4s forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.success__title { font-family: var(--font-display); font-size: 1.7rem; color: var(--ink); margin: 0 0 .5rem; }
+.success__text { color: var(--muted); max-width: 42ch; margin: 0 auto var(--sp-4); }
+
+/* ---------- 12. Banners ---------- */
+.banner {
+  max-width: 620px; margin: 0 auto var(--sp-3);
+  padding: .9rem 1rem; border-radius: var(--r-md); font-size: .92rem;
+  display: flex; flex-direction: column; gap: .15rem;
+}
+.banner[hidden] { display: none; }
+.banner--error { background: var(--error-bg); color: var(--error); border: 1px solid #F3C9C5; }
+
+/* ---------- 13. Layout de escritorio (≥ 880px) ---------- */
+@media (min-width: 880px) {
+  .layout { grid-template-columns: 360px 1fr; }
+  .rail { position: sticky; top: 0; height: 100vh; }
+  .rail__inner {
+    height: 100%; padding: var(--sp-5) var(--sp-4);
+    justify-content: space-between;
+  }
+  .brand__name { font-size: 2rem; }
+  .rail__lead { font-size: 1rem; }
+
+  /* El stepper pasa a ser vertical con un riel conector */
+  .stepper__list { flex-direction: column; gap: 0; }
+  .step-dot {
+    flex-direction: row; align-items: center; gap: .85rem;
+    padding: .55rem 0; position: relative;
+  }
+  .step-dot__bar {
+    width: 28px; height: 28px; border-radius: 50%; flex: none;
+    display: grid; place-items: center; background: rgba(255,255,255,.12);
+    color: #8DA2B8; font-family: var(--font-mono); font-size: .8rem; font-weight: 600;
+  }
+  .step-dot__label { font-size: .92rem; white-space: normal; }
+  /* riel conector entre puntos */
+  .step-dot:not(:last-child)::after {
+    content: ""; position: absolute; left: 13px; top: 2.1rem; bottom: -0.5rem;
+    width: 2px; background: rgba(255,255,255,.12);
+  }
+  .step-dot.is-done::after { background: #4E9A6E; }
+  .step-dot.is-active .step-dot__bar,
+  .step-dot.is-done .step-dot__bar { color: var(--ink); }
+  .step-dot.is-active .step-dot__bar { background: var(--gold); }
+  .step-dot.is-done .step-dot__bar { background: #4E9A6E; }
+
+  .progress { display: none; } /* en escritorio guía el stepper */
+  .form, .success, .banner { padding-left: var(--sp-5); padding-right: var(--sp-5); }
+  .choices--grid, #frentesBox, #aportesBox,
+  #disponibilidadBox, #modalidadBox { grid-template-columns: 1fr 1fr; }
+}
+
+/* ---------- 14. Preferencias de movimiento reducido ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+  .success__circle, .success__tick { stroke-dashoffset: 0; }
+}
+
+/* ============================================================
+   15. Tarjetas enriquecidas de colaboración (icono + texto)
+   ============================================================ */
+.choice--rich .choice__box {
+  align-items: center;
+  gap: .8rem;
+  padding: .85rem .95rem;
+  min-height: 60px;
+}
+/* En las tarjetas ricas, el indicador de selección es ::after (derecha),
+   así que ocultamos el cuadro/círculo genérico ::before. */
+.choice--rich .choice__box::before { display: none; }
+
+.choice__icon {
+  flex: none;
+  width: 40px; height: 40px;
+  display: grid; place-items: center;
+  border-radius: 11px;
+  background: #EAF1F8;
+  color: var(--primary);
+  transition: background .15s var(--ease), color .15s var(--ease);
+}
+.choice__icon svg { width: 21px; height: 21px; display: block; }
+
+.choice__text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.choice__title {
+  font-weight: 600; font-size: .93rem; color: var(--ink); line-height: 1.25;
+}
+.choice__desc { font-size: .78rem; color: var(--muted); line-height: 1.25; }
+
+/* Indicador de selección a la derecha */
+.choice--rich .choice__box::after {
+  content: ""; margin-left: auto; flex: none;
+  width: 21px; height: 21px;
+  border: 2px solid var(--line-strong); background: #fff;
+  transition: border-color .15s var(--ease), background .15s var(--ease);
+}
+.choice--rich.choice--check .choice__box::after { border-radius: 6px; }
+.choice--rich.choice--radio .choice__box::after { border-radius: 50%; }
+
+/* Estado seleccionado */
+.choice--rich input:checked + .choice__box .choice__icon {
+  background: var(--primary); color: #fff;
+}
+.choice--rich.choice--check input:checked + .choice__box::after {
+  border-color: var(--primary);
+  background: var(--primary) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center/13px no-repeat;
+}
+.choice--rich.choice--radio input:checked + .choice__box::after {
+  border-color: var(--primary);
+  background: var(--primary);
+  box-shadow: inset 0 0 0 3px #fff;
+}
+
+/* Contador "N seleccionados" junto al título del grupo */
+.counter {
+  margin-left: .55rem;
+  font-family: var(--font-mono);
+  font-size: .76rem; font-weight: 500;
+  color: var(--primary);
+  background: #EAF1F8;
+  padding: .1rem .45rem; border-radius: 99px;
+  vertical-align: middle;
+}
+.counter:empty { display: none; }
