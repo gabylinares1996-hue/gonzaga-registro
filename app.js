@@ -520,7 +520,12 @@
     ssInstances.estado.setPlaceholder("Selecciona tu estado…");
   }
 
-  /** Carga localidades desde GeoNames (featureClass=P, hasta 1000, ordenadas por población). */
+  /**
+   * Carga localidades desde GeoNames combinando dos fuentes en paralelo:
+   * - featureClass=P  → ciudades y centros poblados (hasta 1000)
+   * - featureCode=ADM2 → municipios (hasta 500)
+   * Los resultados se fusionan, deduplicán y ordenan alfabéticamente.
+   */
   async function loadCities(countryCode, adminCode) {
     const txt = $("#ciudadTexto"), hint = $("#hint-ciudad");
     const gen = ++cityGen;
@@ -537,13 +542,25 @@
     if (state.citiesCache[key]) return fillCities(state.citiesCache[key]);
 
     try {
-      const url = `${CONFIG.API.geonames}/searchJSON?country=${encodeURIComponent(countryCode)}&adminCode1=${encodeURIComponent(adminCode)}&featureClass=P&maxRows=1000&orderby=population&lang=es&username=${CONFIG.API.geonamesUser}`;
-      const data = await fetchWithRetry(url);
+      const g = CONFIG.API.geonames, u = CONFIG.API.geonamesUser;
+      const c = encodeURIComponent(countryCode), a = encodeURIComponent(adminCode);
+
+      const [pplData, adm2Data] = await Promise.all([
+        fetchWithRetry(`${g}/searchJSON?country=${c}&adminCode1=${a}&featureClass=P&maxRows=1000&lang=es&username=${u}`),
+        fetchWithRetry(`${g}/searchJSON?country=${c}&adminCode1=${a}&featureCode=ADM2&maxRows=500&lang=es&username=${u}`),
+      ]);
+
       if (gen !== cityGen) return;
+
       const seen = new Set();
-      const cities = (data.geonames || [])
-        .map(c => c.toponymName || c.name)
-        .filter(n => n && !seen.has(n) && seen.add(n));
+      const cities = [
+        ...(pplData.geonames || []),
+        ...(adm2Data.geonames || []),
+      ]
+        .map(place => place.toponymName || place.name)
+        .filter(n => n && !seen.has(n) && seen.add(n))
+        .sort((a, b) => a.localeCompare(b, "es"));
+
       if (!cities.length) throw new Error("sin ciudades");
       state.citiesCache[key] = cities;
       fillCities(cities);
