@@ -36,213 +36,11 @@
       "Presencial en Maracaibo", "Remoto", "Híbrido", "Visitas puntuales",
     ],
 
-    fallbackCountries: [
-      { name: "Afghanistan", es: "Afganistán", code: "AF", dial: "+93" },
-      { name: "Albania", es: "Albania", code: "AL", dial: "+355" },
-      { name: "Algeria", es: "Argelia", code: "DZ", dial: "+213" },
-      { name: "Andorra", es: "Andorra", code: "AD", dial: "+376" },
-      { name: "Angola", es: "Angola", code: "AO", dial: "+244" },
-      { name: "Antigua and Barbuda", es: "Antigua y Barbuda", code: "AG", dial: "+1-268" },
-      { name: "Argentina", es: "Argentina", code: "AR", dial: "+54" },
-      { name: "Armenia", es: "Armenia", code: "AM", dial: "+374" },
-      { name: "Australia", es: "Australia", code: "AU", dial: "+61" },
-      { name: "Austria", es: "Austria", code: "AT", dial: "+43" },
-      { name: "Azerbaijan", es: "Azerbaiyán", code: "AZ", dial: "+994" },
-      { name: "Bahamas", es: "Bahamas", code: "BS", dial: "+1-242" },
-      { name: "Bahrain", es: "Baréin", code: "BH", dial: "+973" },
-      { name: "Bangladesh", es: "Bangladés", code: "BD", dial: "+880" },
-      { name: "Barbados", es: "Barbados", code: "BB", dial: "+1-246" },
-      { name: "Belarus", es: "Bielorrusia", code: "BY", dial: "+375" },
-      { name: "Belgium", es: "Bélgica", code: "BE", dial: "+32" },
-      { name: "Belize", es: "Belice", code: "BZ", dial: "+501" },
-      { name: "Benin", es: "Benín", code: "BJ", dial: "+229" },
-      { name: "Bhutan", es: "Bután", code: "BT", dial: "+975" },
-      { name: "Bolivia", es: "Bolivia", code: "BO", dial: "+591" },
-      { name: "Bosnia and Herzegovina", es: "Bosnia y Herzegovina", code: "BA", dial: "+387" },
-      { name: "Botswana", es: "Botsuana", code: "BW", dial: "+267" },
-      { name: "Brazil", es: "Brasil", code: "BR", dial: "+55" },
-      { name: "Brunei", es: "Brunéi", code: "BN", dial: "+673" },
-      { name: "Bulgaria", es: "Bulgaria", code: "BG", dial: "+359" },
-      { name: "Burkina Faso", es: "Burkina Faso", code: "BF", dial: "+226" },
-      { name: "Burundi", es: "Burundi", code: "BI", dial: "+257" },
-      { name: "Cabo Verde", es: "Cabo Verde", code: "CV", dial: "+238" },
-      { name: "Cambodia", es: "Camboya", code: "KH", dial: "+855" },
-      { name: "Cameroon", es: "Camerún", code: "CM", dial: "+237" },
-      { name: "Canada", es: "Canadá", code: "CA", dial: "+1" },
-      { name: "Central African Republic", es: "República Centroafricana", code: "CF", dial: "+236" },
-      { name: "Chad", es: "Chad", code: "TD", dial: "+235" },
-      { name: "Chile", es: "Chile", code: "CL", dial: "+56" },
-      { name: "China", es: "China", code: "CN", dial: "+86" },
-      { name: "Colombia", es: "Colombia", code: "CO", dial: "+57" },
-      { name: "Comoros", es: "Comoras", code: "KM", dial: "+269" },
-      { name: "Congo", es: "Congo", code: "CG", dial: "+242" },
-      { name: "Congo (DRC)", es: "R.D. del Congo", code: "CD", dial: "+243" },
-      { name: "Costa Rica", es: "Costa Rica", code: "CR", dial: "+506" },
-      { name: "Côte d'Ivoire", es: "Costa de Marfil", code: "CI", dial: "+225" },
-      { name: "Croatia", es: "Croacia", code: "HR", dial: "+385" },
-      { name: "Cuba", es: "Cuba", code: "CU", dial: "+53" },
-      { name: "Cyprus", es: "Chipre", code: "CY", dial: "+357" },
-      { name: "Czech Republic", es: "República Checa", code: "CZ", dial: "+420" },
-      { name: "Denmark", es: "Dinamarca", code: "DK", dial: "+45" },
-      { name: "Djibouti", es: "Yibuti", code: "DJ", dial: "+253" },
-      { name: "Dominica", es: "Dominica", code: "DM", dial: "+1-767" },
-      { name: "Dominican Republic", es: "República Dominicana", code: "DO", dial: "+1-809" },
-      { name: "Ecuador", es: "Ecuador", code: "EC", dial: "+593" },
-      { name: "Egypt", es: "Egipto", code: "EG", dial: "+20" },
-      { name: "El Salvador", es: "El Salvador", code: "SV", dial: "+503" },
-      { name: "Equatorial Guinea", es: "Guinea Ecuatorial", code: "GQ", dial: "+240" },
-      { name: "Eritrea", es: "Eritrea", code: "ER", dial: "+291" },
-      { name: "Estonia", es: "Estonia", code: "EE", dial: "+372" },
-      { name: "Eswatini", es: "Esuatini", code: "SZ", dial: "+268" },
-      { name: "Ethiopia", es: "Etiopía", code: "ET", dial: "+251" },
-      { name: "Fiji", es: "Fiyi", code: "FJ", dial: "+679" },
-      { name: "Finland", es: "Finlandia", code: "FI", dial: "+358" },
-      { name: "France", es: "Francia", code: "FR", dial: "+33" },
-      { name: "Gabon", es: "Gabón", code: "GA", dial: "+241" },
-      { name: "Gambia", es: "Gambia", code: "GM", dial: "+220" },
-      { name: "Georgia", es: "Georgia", code: "GE", dial: "+995" },
-      { name: "Germany", es: "Alemania", code: "DE", dial: "+49" },
-      { name: "Ghana", es: "Ghana", code: "GH", dial: "+233" },
-      { name: "Greece", es: "Grecia", code: "GR", dial: "+30" },
-      { name: "Grenada", es: "Granada", code: "GD", dial: "+1-473" },
-      { name: "Guatemala", es: "Guatemala", code: "GT", dial: "+502" },
-      { name: "Guinea", es: "Guinea", code: "GN", dial: "+224" },
-      { name: "Guinea-Bissau", es: "Guinea-Bisáu", code: "GW", dial: "+245" },
-      { name: "Guyana", es: "Guyana", code: "GY", dial: "+592" },
-      { name: "Haiti", es: "Haití", code: "HT", dial: "+509" },
-      { name: "Honduras", es: "Honduras", code: "HN", dial: "+504" },
-      { name: "Hungary", es: "Hungría", code: "HU", dial: "+36" },
-      { name: "Iceland", es: "Islandia", code: "IS", dial: "+354" },
-      { name: "India", es: "India", code: "IN", dial: "+91" },
-      { name: "Indonesia", es: "Indonesia", code: "ID", dial: "+62" },
-      { name: "Iran", es: "Irán", code: "IR", dial: "+98" },
-      { name: "Iraq", es: "Irak", code: "IQ", dial: "+964" },
-      { name: "Ireland", es: "Irlanda", code: "IE", dial: "+353" },
-      { name: "Israel", es: "Israel", code: "IL", dial: "+972" },
-      { name: "Italy", es: "Italia", code: "IT", dial: "+39" },
-      { name: "Jamaica", es: "Jamaica", code: "JM", dial: "+1-876" },
-      { name: "Japan", es: "Japón", code: "JP", dial: "+81" },
-      { name: "Jordan", es: "Jordania", code: "JO", dial: "+962" },
-      { name: "Kazakhstan", es: "Kazajistán", code: "KZ", dial: "+7" },
-      { name: "Kenya", es: "Kenia", code: "KE", dial: "+254" },
-      { name: "Kiribati", es: "Kiribati", code: "KI", dial: "+686" },
-      { name: "Kuwait", es: "Kuwait", code: "KW", dial: "+965" },
-      { name: "Kyrgyzstan", es: "Kirguistán", code: "KG", dial: "+996" },
-      { name: "Laos", es: "Laos", code: "LA", dial: "+856" },
-      { name: "Latvia", es: "Letonia", code: "LV", dial: "+371" },
-      { name: "Lebanon", es: "Líbano", code: "LB", dial: "+961" },
-      { name: "Lesotho", es: "Lesoto", code: "LS", dial: "+266" },
-      { name: "Liberia", es: "Liberia", code: "LR", dial: "+231" },
-      { name: "Libya", es: "Libia", code: "LY", dial: "+218" },
-      { name: "Liechtenstein", es: "Liechtenstein", code: "LI", dial: "+423" },
-      { name: "Lithuania", es: "Lituania", code: "LT", dial: "+370" },
-      { name: "Luxembourg", es: "Luxemburgo", code: "LU", dial: "+352" },
-      { name: "Madagascar", es: "Madagascar", code: "MG", dial: "+261" },
-      { name: "Malawi", es: "Malaui", code: "MW", dial: "+265" },
-      { name: "Malaysia", es: "Malasia", code: "MY", dial: "+60" },
-      { name: "Maldives", es: "Maldivas", code: "MV", dial: "+960" },
-      { name: "Mali", es: "Malí", code: "ML", dial: "+223" },
-      { name: "Malta", es: "Malta", code: "MT", dial: "+356" },
-      { name: "Marshall Islands", es: "Islas Marshall", code: "MH", dial: "+692" },
-      { name: "Mauritania", es: "Mauritania", code: "MR", dial: "+222" },
-      { name: "Mauritius", es: "Mauricio", code: "MU", dial: "+230" },
-      { name: "Mexico", es: "México", code: "MX", dial: "+52" },
-      { name: "Micronesia", es: "Micronesia", code: "FM", dial: "+691" },
-      { name: "Moldova", es: "Moldavia", code: "MD", dial: "+373" },
-      { name: "Monaco", es: "Mónaco", code: "MC", dial: "+377" },
-      { name: "Mongolia", es: "Mongolia", code: "MN", dial: "+976" },
-      { name: "Montenegro", es: "Montenegro", code: "ME", dial: "+382" },
-      { name: "Morocco", es: "Marruecos", code: "MA", dial: "+212" },
-      { name: "Mozambique", es: "Mozambique", code: "MZ", dial: "+258" },
-      { name: "Myanmar", es: "Myanmar", code: "MM", dial: "+95" },
-      { name: "Namibia", es: "Namibia", code: "NA", dial: "+264" },
-      { name: "Nauru", es: "Nauru", code: "NR", dial: "+674" },
-      { name: "Nepal", es: "Nepal", code: "NP", dial: "+977" },
-      { name: "Netherlands", es: "Países Bajos", code: "NL", dial: "+31" },
-      { name: "New Zealand", es: "Nueva Zelanda", code: "NZ", dial: "+64" },
-      { name: "Nicaragua", es: "Nicaragua", code: "NI", dial: "+505" },
-      { name: "Niger", es: "Níger", code: "NE", dial: "+227" },
-      { name: "Nigeria", es: "Nigeria", code: "NG", dial: "+234" },
-      { name: "North Korea", es: "Corea del Norte", code: "KP", dial: "+850" },
-      { name: "North Macedonia", es: "Macedonia del Norte", code: "MK", dial: "+389" },
-      { name: "Norway", es: "Noruega", code: "NO", dial: "+47" },
-      { name: "Oman", es: "Omán", code: "OM", dial: "+968" },
-      { name: "Pakistan", es: "Pakistán", code: "PK", dial: "+92" },
-      { name: "Palau", es: "Palaos", code: "PW", dial: "+680" },
-      { name: "Palestine", es: "Palestina", code: "PS", dial: "+970" },
-      { name: "Panama", es: "Panamá", code: "PA", dial: "+507" },
-      { name: "Papua New Guinea", es: "Papúa Nueva Guinea", code: "PG", dial: "+675" },
-      { name: "Paraguay", es: "Paraguay", code: "PY", dial: "+595" },
-      { name: "Peru", es: "Perú", code: "PE", dial: "+51" },
-      { name: "Philippines", es: "Filipinas", code: "PH", dial: "+63" },
-      { name: "Poland", es: "Polonia", code: "PL", dial: "+48" },
-      { name: "Portugal", es: "Portugal", code: "PT", dial: "+351" },
-      { name: "Puerto Rico", es: "Puerto Rico", code: "PR", dial: "+1-787" },
-      { name: "Qatar", es: "Catar", code: "QA", dial: "+974" },
-      { name: "Romania", es: "Rumanía", code: "RO", dial: "+40" },
-      { name: "Russia", es: "Rusia", code: "RU", dial: "+7" },
-      { name: "Rwanda", es: "Ruanda", code: "RW", dial: "+250" },
-      { name: "Saint Kitts and Nevis", es: "San Cristóbal y Nieves", code: "KN", dial: "+1-869" },
-      { name: "Saint Lucia", es: "Santa Lucía", code: "LC", dial: "+1-758" },
-      { name: "Saint Vincent and the Grenadines", es: "San Vicente y las Granadinas", code: "VC", dial: "+1-784" },
-      { name: "Samoa", es: "Samoa", code: "WS", dial: "+685" },
-      { name: "San Marino", es: "San Marino", code: "SM", dial: "+378" },
-      { name: "São Tomé and Príncipe", es: "Santo Tomé y Príncipe", code: "ST", dial: "+239" },
-      { name: "Saudi Arabia", es: "Arabia Saudita", code: "SA", dial: "+966" },
-      { name: "Senegal", es: "Senegal", code: "SN", dial: "+221" },
-      { name: "Serbia", es: "Serbia", code: "RS", dial: "+381" },
-      { name: "Seychelles", es: "Seychelles", code: "SC", dial: "+248" },
-      { name: "Sierra Leone", es: "Sierra Leona", code: "SL", dial: "+232" },
-      { name: "Singapore", es: "Singapur", code: "SG", dial: "+65" },
-      { name: "Slovakia", es: "Eslovaquia", code: "SK", dial: "+421" },
-      { name: "Slovenia", es: "Eslovenia", code: "SI", dial: "+386" },
-      { name: "Solomon Islands", es: "Islas Salomón", code: "SB", dial: "+677" },
-      { name: "Somalia", es: "Somalia", code: "SO", dial: "+252" },
-      { name: "South Africa", es: "Sudáfrica", code: "ZA", dial: "+27" },
-      { name: "South Korea", es: "Corea del Sur", code: "KR", dial: "+82" },
-      { name: "South Sudan", es: "Sudán del Sur", code: "SS", dial: "+211" },
-      { name: "Spain", es: "España", code: "ES", dial: "+34" },
-      { name: "Sri Lanka", es: "Sri Lanka", code: "LK", dial: "+94" },
-      { name: "Sudan", es: "Sudán", code: "SD", dial: "+249" },
-      { name: "Suriname", es: "Surinam", code: "SR", dial: "+597" },
-      { name: "Sweden", es: "Suecia", code: "SE", dial: "+46" },
-      { name: "Switzerland", es: "Suiza", code: "CH", dial: "+41" },
-      { name: "Syria", es: "Siria", code: "SY", dial: "+963" },
-      { name: "Taiwan", es: "Taiwán", code: "TW", dial: "+886" },
-      { name: "Tajikistan", es: "Tayikistán", code: "TJ", dial: "+992" },
-      { name: "Tanzania", es: "Tanzania", code: "TZ", dial: "+255" },
-      { name: "Thailand", es: "Tailandia", code: "TH", dial: "+66" },
-      { name: "Timor-Leste", es: "Timor Oriental", code: "TL", dial: "+670" },
-      { name: "Togo", es: "Togo", code: "TG", dial: "+228" },
-      { name: "Tonga", es: "Tonga", code: "TO", dial: "+676" },
-      { name: "Trinidad and Tobago", es: "Trinidad y Tobago", code: "TT", dial: "+1-868" },
-      { name: "Tunisia", es: "Túnez", code: "TN", dial: "+216" },
-      { name: "Turkey", es: "Turquía", code: "TR", dial: "+90" },
-      { name: "Turkmenistan", es: "Turkmenistán", code: "TM", dial: "+993" },
-      { name: "Tuvalu", es: "Tuvalu", code: "TV", dial: "+688" },
-      { name: "Uganda", es: "Uganda", code: "UG", dial: "+256" },
-      { name: "Ukraine", es: "Ucrania", code: "UA", dial: "+380" },
-      { name: "United Arab Emirates", es: "Emiratos Árabes Unidos", code: "AE", dial: "+971" },
-      { name: "United Kingdom", es: "Reino Unido", code: "GB", dial: "+44" },
-      { name: "United States", es: "Estados Unidos", code: "US", dial: "+1" },
-      { name: "Uruguay", es: "Uruguay", code: "UY", dial: "+598" },
-      { name: "Uzbekistan", es: "Uzbekistán", code: "UZ", dial: "+998" },
-      { name: "Vanuatu", es: "Vanuatu", code: "VU", dial: "+678" },
-      { name: "Vatican City", es: "Ciudad del Vaticano", code: "VA", dial: "+379" },
-      { name: "Venezuela", es: "Venezuela", code: "VE", dial: "+58" },
-      { name: "Vietnam", es: "Vietnam", code: "VN", dial: "+84" },
-      { name: "Yemen", es: "Yemen", code: "YE", dial: "+967" },
-      { name: "Zambia", es: "Zambia", code: "ZM", dial: "+260" },
-      { name: "Zimbabwe", es: "Zimbabue", code: "ZW", dial: "+263" },
-    ],
-
     steps: ["Datos personales", "Ubicación", "Contacto", "Colaboración"],
 
-    // Endpoints de la cascada de ubicación
     API: {
-      countries: "https://restcountries.com/v3.1/all?fields=name,idd,cca2,translations",
-      states:    "https://countriesnow.space/api/v0.1/countries/states",
-      cities:    "https://countriesnow.space/api/v0.1/countries/state/cities",
+      geonames: "https://secure.geonames.org",
+      geonamesUser: "marialinares",
     },
   };
 
@@ -314,6 +112,24 @@
     return node;
   };
 
+  /** Fetch con reintentos y backoff lineal. Detecta errores de GeoNames en el body. */
+  async function fetchWithRetry(url, retries = 2, delayMs = 900) {
+    let lastErr;
+    for (let attempt = 0; attempt <= retries; attempt++) {
+      try {
+        if (attempt > 0) await new Promise(r => setTimeout(r, delayMs * attempt));
+        const res = await fetch(url);
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        if (data.status) throw new Error("GeoNames: " + (data.status.message || data.status.value));
+        return data;
+      } catch (err) {
+        lastErr = err;
+      }
+    }
+    throw lastErr;
+  }
+
   /* ====================== 3. ESTADO ====================== */
   const state = {
     current: 0,
@@ -321,6 +137,250 @@
     statesCache: {},        // { "Venezuela": [estados] }
     citiesCache: {},        // { "Venezuela|Zulia": [ciudades] }
   };
+
+  /* ====================== 3b. SEARCHABLE SELECT ====================== */
+
+  const ssInstances = {};
+  let ssOverlay = null;
+
+  class SearchableSelect {
+    constructor(selectEl, opts = {}) {
+      this.select = selectEl;
+      this.placeholder = opts.placeholder || "Selecciona…";
+      this.searchPlaceholder = opts.searchPlaceholder || "Buscar…";
+      this.noResults = opts.noResults || "Sin resultados";
+      this.items = [];
+      this.filtered = [];
+      this.activeIdx = -1;
+      this.isOpen = false;
+      this._disabled = selectEl.disabled;
+      this.CHUNK = 60;
+      this.rendered = 0;
+
+      this._build();
+      this._bind();
+    }
+
+    _build() {
+      this.wrap = el("div", { class: "searchable-select" });
+      this.select.parentNode.insertBefore(this.wrap, this.select);
+      this.wrap.appendChild(this.select);
+
+      this.display = el("div", {
+        class: "ss-display" + (this._disabled ? " is-disabled" : "") + " is-placeholder",
+        tabindex: this._disabled ? "-1" : "0",
+        role: "combobox",
+        "aria-haspopup": "listbox",
+        "aria-expanded": "false",
+      }, this.placeholder);
+      this.wrap.insertBefore(this.display, this.select);
+
+      this.dropdown = el("div", { class: "ss-dropdown", hidden: "" });
+
+      const searchWrap = el("div", { class: "ss-search" });
+      searchWrap.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>`;
+      this.searchInput = el("input", {
+        type: "text",
+        placeholder: this.searchPlaceholder,
+        "aria-label": this.searchPlaceholder,
+      });
+      searchWrap.appendChild(this.searchInput);
+      this.dropdown.appendChild(searchWrap);
+
+      this.list = el("div", { class: "ss-list", role: "listbox" });
+      this.dropdown.appendChild(this.list);
+
+      this.emptyMsg = el("div", { class: "ss-empty", hidden: "" }, this.noResults);
+      this.dropdown.appendChild(this.emptyMsg);
+
+      this.wrap.appendChild(this.dropdown);
+
+      if (!ssOverlay) {
+        ssOverlay = el("div", { class: "ss-overlay" });
+        document.body.appendChild(ssOverlay);
+      }
+    }
+
+    _bind() {
+      this.display.addEventListener("click", () => this.isOpen ? this.close() : this.open());
+      this.display.addEventListener("keydown", (e) => {
+        if (["Enter", " ", "ArrowDown"].includes(e.key)) { e.preventDefault(); this.open(); }
+      });
+
+      this.searchInput.addEventListener("input", () => this._filter());
+      this.searchInput.addEventListener("keydown", (e) => this._onKey(e));
+
+      this.list.addEventListener("click", (e) => {
+        const item = e.target.closest(".ss-item");
+        if (item) this._pick(item.dataset.value);
+      });
+
+      this.list.addEventListener("scroll", () => this._lazyRender());
+
+      ssOverlay.addEventListener("click", () => SearchableSelect.closeAll());
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") SearchableSelect.closeAll();
+      });
+    }
+
+    open() {
+      if (this._disabled) return;
+      SearchableSelect.closeAll();
+      this.isOpen = true;
+      this.dropdown.hidden = false;
+      this.display.classList.add("is-open");
+      this.display.setAttribute("aria-expanded", "true");
+      ssOverlay.classList.add("is-visible");
+      this.searchInput.value = "";
+      this._filter();
+      setTimeout(() => this.searchInput.focus(), 10);
+    }
+
+    close() {
+      this.isOpen = false;
+      this.dropdown.hidden = true;
+      this.display.classList.remove("is-open");
+      this.display.setAttribute("aria-expanded", "false");
+      ssOverlay.classList.remove("is-visible");
+      this.activeIdx = -1;
+    }
+
+    static closeAll() {
+      Object.values(ssInstances).forEach(s => { if (s.isOpen) s.close(); });
+    }
+
+    _norm(str) {
+      return str.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+    }
+
+    _filter() {
+      const q = this._norm(this.searchInput.value);
+      this.filtered = q
+        ? this.items.filter(i => this._norm(i.text).includes(q))
+        : [...this.items];
+      this.activeIdx = -1;
+      this.rendered = 0;
+      this.list.innerHTML = "";
+      this._renderChunk();
+      this.emptyMsg.hidden = this.filtered.length > 0;
+    }
+
+    _renderChunk() {
+      const end = Math.min(this.rendered + this.CHUNK, this.filtered.length);
+      const frag = document.createDocumentFragment();
+      const current = this.select.value;
+      for (let i = this.rendered; i < end; i++) {
+        const it = this.filtered[i];
+        const node = el("div", {
+          class: "ss-item" + (it.value === current ? " is-selected" : ""),
+          "data-value": it.value,
+          role: "option",
+        }, it.text);
+        if (it.data) Object.entries(it.data).forEach(([k, v]) => node.setAttribute("data-" + k, v));
+        frag.appendChild(node);
+      }
+      this.list.appendChild(frag);
+      this.rendered = end;
+    }
+
+    _lazyRender() {
+      if (this.rendered >= this.filtered.length) return;
+      const el = this.list;
+      if (el.scrollTop + el.clientHeight >= el.scrollHeight - 40) {
+        this._renderChunk();
+      }
+    }
+
+    _onKey(e) {
+      const items = this.list.querySelectorAll(".ss-item");
+      if (!items.length) return;
+
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        this.activeIdx = Math.min(this.activeIdx + 1, items.length - 1);
+        this._highlight(items);
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        this.activeIdx = Math.max(this.activeIdx - 1, 0);
+        this._highlight(items);
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        if (this.activeIdx >= 0 && items[this.activeIdx]) {
+          this._pick(items[this.activeIdx].dataset.value);
+        }
+      } else if (e.key === "Tab") {
+        this.close();
+      }
+    }
+
+    _highlight(items) {
+      items.forEach((n, i) => n.classList.toggle("is-active", i === this.activeIdx));
+      if (items[this.activeIdx]) {
+        items[this.activeIdx].scrollIntoView({ block: "nearest" });
+      }
+    }
+
+    _pick(value) {
+      this.select.value = value;
+      const opt = this.select.selectedOptions[0];
+      this.display.textContent = opt ? opt.textContent : this.placeholder;
+      this.display.classList.toggle("is-placeholder", !value);
+
+      this.list.querySelectorAll(".is-selected").forEach(n => n.classList.remove("is-selected"));
+      const picked = this.list.querySelector(`[data-value="${CSS.escape(value)}"]`);
+      if (picked) picked.classList.add("is-selected");
+
+      this.close();
+      this.select.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+
+    setOptions(items) {
+      this.items = items;
+      this.select.innerHTML = `<option value="">${this.placeholder}</option>`;
+      items.forEach(i => {
+        const o = el("option", { value: i.value }, i.text);
+        if (i.data) Object.entries(i.data).forEach(([k, v]) => o.setAttribute("data-" + k, v));
+        this.select.appendChild(o);
+      });
+      this.display.textContent = this.placeholder;
+      this.display.classList.add("is-placeholder");
+      this.filtered = [...items];
+      this.rendered = 0;
+      this.list.innerHTML = "";
+    }
+
+    setValue(value) {
+      this.select.value = value;
+      const opt = this.select.selectedOptions[0];
+      if (opt && opt.value) {
+        this.display.textContent = opt.textContent;
+        this.display.classList.remove("is-placeholder");
+      }
+    }
+
+    setDisabled(disabled) {
+      this._disabled = disabled;
+      this.display.classList.toggle("is-disabled", disabled);
+      this.display.setAttribute("tabindex", disabled ? "-1" : "0");
+      if (disabled && this.isOpen) this.close();
+    }
+
+    setPlaceholder(text) {
+      this.placeholder = text;
+      if (!this.select.value) {
+        this.display.textContent = text;
+      }
+    }
+
+    reset() {
+      this.select.value = "";
+      this.display.textContent = this.placeholder;
+      this.display.classList.add("is-placeholder");
+    }
+
+    show() { this.wrap.hidden = false; }
+    hide() { this.wrap.hidden = true; }
+  }
 
   /* ====================== 4. RENDERIZADO INICIAL ====================== */
 
@@ -374,88 +434,80 @@
 
   /* ====================== 5. APIs (países y ciudades) ====================== */
 
-  /**
-   * Carga países desde RestCountries (nombre ES, código y prefijo telefónico).
-   * Si falla, usa la lista de respaldo. Nunca bloquea el formulario.
-   */
+  /** Carga países desde GeoNames (ISO 3166-1, nombres en español, prefijo telefónico). */
   async function loadCountries() {
-    const paisSel = $("#pais");
     const dialSel = $("#whatsappCodigo");
     try {
-      const res = await fetch(CONFIG.API.countries);
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      const data = await res.json();
+      const url = `${CONFIG.API.geonames}/countryInfoJSON?lang=es&username=${CONFIG.API.geonamesUser}`;
+      const data = await fetchWithRetry(url);
 
-      state.countries = data
-        .map((c) => {
-          const dial = c.idd?.root
-            ? c.idd.root + (c.idd.suffixes?.length === 1 ? c.idd.suffixes[0] : "")
-            : "";
-          return {
-            name: c.name?.common || "",
-            es: c.translations?.spa?.common || c.name?.common || "",
-            code: c.cca2 || "",
-            dial,
-          };
-        })
-        .filter((c) => c.name && c.dial)
-        .sort((a, b) => a.es.localeCompare(b.es, "es"));
+      state.countries = (data.geonames || [])
+        .map(c => ({
+          name: c.countryName || "",
+          code: c.countryCode || "",
+          dial: c.phonePrefix ? "+" + String(c.phonePrefix).split(",")[0].trim() : "",
+        }))
+        .filter(c => c.name && c.code)
+        .sort((a, b) => a.name.localeCompare(b.name, "es"));
     } catch (err) {
-      console.warn("API de países no disponible, usando respaldo:", err);
-      state.countries = CONFIG.fallbackCountries;
-      $("#hint-pais").textContent = "No pudimos cargar la lista completa; mostramos los países más frecuentes.";
+      console.error("No se pudo cargar la lista de países:", err);
+      $("#hint-pais").textContent = "Error al cargar países. Recarga la página para intentar de nuevo.";
     }
 
-    // País
-    paisSel.innerHTML = "";
-    paisSel.appendChild(el("option", { value: "" }, "Selecciona tu país…"));
-    // Código WhatsApp
+    ssInstances.pais.setOptions(
+      state.countries.map(c => ({
+        value: c.code,
+        text: c.name,
+        data: { dial: c.dial, code: c.code },
+      }))
+    );
+
     dialSel.innerHTML = "";
     dialSel.appendChild(el("option", { value: "" }, "+--"));
+    state.countries
+      .filter(c => c.dial)
+      .forEach(c => {
+        dialSel.appendChild(el("option", { value: c.dial, "data-code": c.code }, `${c.name} (${c.dial})`));
+      });
 
-    state.countries.forEach((c) => {
-      const flag = c.code ? countryFlag(c.code) : "";
-      paisSel.appendChild(el("option", { value: c.name, "data-dial": c.dial, "data-es": c.es, "data-code": c.code }, c.es));
-      dialSel.appendChild(el("option", { value: c.dial, "data-code": c.code }, `${c.es} (${c.dial})`));
-    });
-
-    // Preseleccionar Venezuela (institución con sede en Maracaibo)
-    const ve = state.countries.find((c) => c.code === "VE");
-    if (ve) { paisSel.value = ve.name; onCountryChange(); }
+    ssInstances.pais.setValue("VE");
+    onCountryChange();
   }
 
-  /**
-   * Carga los ESTADOS / provincias del país (CountriesNow).
-   * Si falla, deja estado y ciudad como texto libre. Nunca bloquea.
-   */
-  async function loadStates(countryName) {
-    const sel = $("#estado"), txt = $("#estadoTexto"), hint = $("#hint-estado");
+  /** Carga estados/provincias desde GeoNames (ADM1, ISO 3166-2). */
+  let stateGen = 0, cityGen = 0;
 
-    resetCity("Selecciona primero un estado");   // ciudad vuelve a "espera"
+  async function loadStates(countryCode) {
+    const txt = $("#estadoTexto"), hint = $("#hint-estado");
+    const gen = ++stateGen;
+
+    resetCity();
     txt.hidden = true; txt.value = ""; txt.removeAttribute("required");
-    sel.hidden = false; sel.setAttribute("required", "");
-    sel.disabled = true;
-    sel.innerHTML = `<option value="">Cargando estados…</option>`;
+    ssInstances.estado.show();
+    ssInstances.estado.setOptions([]);
+    ssInstances.estado.setDisabled(true);
+    ssInstances.estado.setPlaceholder("Cargando estados…");
+    $("#estado").setAttribute("required", "");
     hint.textContent = "";
 
-    if (state.statesCache[countryName]) return fillStates(state.statesCache[countryName]);
+    if (state.statesCache[countryCode]) return fillStates(state.statesCache[countryCode]);
 
     try {
-      const res = await fetch(CONFIG.API.states, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ country: countryName }),
-      });
-      const data = await res.json();
-      const states = (data?.data?.states || [])
-        .map((s) => s.name)
-        .sort((a, b) => a.localeCompare(b, "es"));
+      const url = `${CONFIG.API.geonames}/searchJSON?country=${encodeURIComponent(countryCode)}&featureCode=ADM1&maxRows=500&orderby=name&lang=es&username=${CONFIG.API.geonamesUser}`;
+      const data = await fetchWithRetry(url);
+      if (gen !== stateGen) return;
+      const states = (data.geonames || [])
+        .map(s => ({ name: s.toponymName || s.name, adminCode: s.adminCode1 }))
+        .filter(s => s.name && s.adminCode)
+        .sort((a, b) => a.name.localeCompare(b.name, "es"));
       if (!states.length) throw new Error("sin estados");
-      state.statesCache[countryName] = states;
+      state.statesCache[countryCode] = states;
       fillStates(states);
     } catch (err) {
+      if (gen !== stateGen) return;
       console.warn("API de estados no disponible, usando texto libre:", err);
-      sel.hidden = true; sel.removeAttribute("required");
+      ssInstances.estado.hide();
+      $("#estado").removeAttribute("required");
       txt.hidden = false; txt.setAttribute("required", "");
       hint.textContent = "No pudimos cargar los estados. Escribe tu estado o provincia.";
       enableCityFreeText("Escribe tu ciudad.");
@@ -463,68 +515,127 @@
   }
 
   function fillStates(states) {
-    const sel = $("#estado");
-    sel.innerHTML = `<option value="">Selecciona tu estado…</option>`;
-    states.forEach((s) => sel.appendChild(el("option", { value: s }, s)));
-    sel.disabled = false;
+    ssInstances.estado.setOptions(states.map(s => ({ value: s.adminCode, text: s.name })));
+    ssInstances.estado.setDisabled(false);
+    ssInstances.estado.setPlaceholder("Selecciona tu estado…");
   }
 
-  /**
-   * Carga las CIUDADES del estado seleccionado (CountriesNow).
-   * Si falla, habilita texto libre para la ciudad.
-   */
-  async function loadCities(countryName, stateName) {
-    const sel = $("#ciudad"), txt = $("#ciudadTexto"), hint = $("#hint-ciudad");
+  /** Carga localidades desde GeoNames (featureClass=P, hasta 1000, ordenadas por población). */
+  async function loadCities(countryCode, adminCode) {
+    const txt = $("#ciudadTexto"), hint = $("#hint-ciudad");
+    const gen = ++cityGen;
 
     txt.hidden = true; txt.value = ""; txt.removeAttribute("required");
-    sel.hidden = false; sel.setAttribute("required", "");
-    sel.disabled = true;
-    sel.innerHTML = `<option value="">Cargando ciudades…</option>`;
+    ssInstances.ciudad.show();
+    ssInstances.ciudad.setOptions([]);
+    ssInstances.ciudad.setDisabled(true);
+    ssInstances.ciudad.setPlaceholder("Cargando ciudades…");
+    $("#ciudad").setAttribute("required", "");
     hint.textContent = "";
 
-    const key = countryName + "|" + stateName;
+    const key = countryCode + "|" + adminCode;
     if (state.citiesCache[key]) return fillCities(state.citiesCache[key]);
 
     try {
-      const res = await fetch(CONFIG.API.cities, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ country: countryName, state: stateName }),
-      });
-      const data = await res.json();
-      const cities = (data?.data || []).sort((a, b) => a.localeCompare(b, "es"));
+      const url = `${CONFIG.API.geonames}/searchJSON?country=${encodeURIComponent(countryCode)}&adminCode1=${encodeURIComponent(adminCode)}&featureClass=P&maxRows=1000&orderby=population&lang=es&username=${CONFIG.API.geonamesUser}`;
+      const data = await fetchWithRetry(url);
+      if (gen !== cityGen) return;
+      const seen = new Set();
+      const cities = (data.geonames || [])
+        .map(c => c.toponymName || c.name)
+        .filter(n => n && !seen.has(n) && seen.add(n));
       if (!cities.length) throw new Error("sin ciudades");
       state.citiesCache[key] = cities;
       fillCities(cities);
     } catch (err) {
+      if (gen !== cityGen) return;
       console.warn("API de ciudades no disponible, usando texto libre:", err);
       enableCityFreeText("No pudimos cargar las ciudades. Escribe tu ciudad.");
     }
   }
 
   function fillCities(cities) {
-    const sel = $("#ciudad");
-    sel.innerHTML = `<option value="">Selecciona tu ciudad…</option>`;
-    cities.forEach((c) => sel.appendChild(el("option", { value: c }, c)));
-    sel.disabled = false;
+    ssInstances.ciudad.setOptions(cities.map(c => ({ value: c, text: c })));
+    ssInstances.ciudad.setDisabled(false);
+    ssInstances.ciudad.setPlaceholder("Selecciona tu ciudad…");
   }
 
-  /** Deja la ciudad en modo "espera": select deshabilitado con un mensaje. */
-  function resetCity(message) {
-    const sel = $("#ciudad"), txt = $("#ciudadTexto");
+  function resetCity() {
+    const txt = $("#ciudadTexto");
     txt.hidden = true; txt.value = ""; txt.removeAttribute("required");
-    sel.hidden = false; sel.setAttribute("required", "");
-    sel.disabled = true;
-    sel.innerHTML = `<option value="">${message}</option>`;
+    ssInstances.ciudad.show();
+    ssInstances.ciudad.setOptions([]);
+    ssInstances.ciudad.setDisabled(true);
+    ssInstances.ciudad.setPlaceholder("Selecciona primero un estado");
+    $("#ciudad").setAttribute("required", "");
     $("#hint-ciudad").textContent = "";
   }
 
-  /** Respaldo: input de texto libre para la ciudad. */
   function enableCityFreeText(message) {
-    const sel = $("#ciudad"), txt = $("#ciudadTexto");
-    sel.hidden = true; sel.disabled = true; sel.removeAttribute("required");
+    ssInstances.ciudad.hide();
+    $("#ciudad").removeAttribute("required");
+    const txt = $("#ciudadTexto");
     txt.hidden = false; txt.setAttribute("required", "");
     $("#hint-ciudad").textContent = message;
+  }
+
+  /* ====================== 5b. MAPA DE UBICACIÓN (Leaflet) ====================== */
+
+  let map = null, mapMarker = null;
+
+  function initMap() {
+    if (map) { map.invalidateSize(); return; }
+    const container = document.getElementById("map");
+    if (!container || typeof L === "undefined") return;
+
+    map = L.map(container, { scrollWheelZoom: true, zoomControl: true })
+      .setView([10.6544, -71.6424], 13);
+
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: '&copy; <a href="https://openstreetmap.org/copyright">OpenStreetMap</a>',
+      maxZoom: 19,
+    }).addTo(map);
+
+    map.on("click", (e) => placeMarker(e.latlng.lat, e.latlng.lng));
+
+    $("#mapLocateBtn").addEventListener("click", geolocateUser);
+  }
+
+  function placeMarker(lat, lng) {
+    if (mapMarker) {
+      mapMarker.setLatLng([lat, lng]);
+    } else {
+      mapMarker = L.marker([lat, lng], { draggable: true }).addTo(map);
+      mapMarker.on("dragend", () => {
+        const pos = mapMarker.getLatLng();
+        updateMapCoords(pos.lat, pos.lng);
+      });
+    }
+    map.setView([lat, lng], Math.max(map.getZoom(), 15));
+    updateMapCoords(lat, lng);
+  }
+
+  function updateMapCoords(lat, lng) {
+    $("#mapLat").value = lat.toFixed(6);
+    $("#mapLng").value = lng.toFixed(6);
+    $("#hint-map").textContent = `Ubicación marcada: ${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+  }
+
+  function geolocateUser() {
+    if (!navigator.geolocation) {
+      $("#hint-map").textContent = "Tu navegador no soporta geolocalización.";
+      return;
+    }
+    $("#hint-map").textContent = "Buscando tu ubicación…";
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        placeMarker(pos.coords.latitude, pos.coords.longitude);
+      },
+      () => {
+        $("#hint-map").textContent = "No pudimos obtener tu ubicación. Toca el mapa para marcarla manualmente.";
+      },
+      { enableHighAccuracy: true, timeout: 10000 }
+    );
   }
 
   /* ====================== 6. LÓGICA CONDICIONAL ====================== */
@@ -554,17 +665,16 @@
     loadStates(opt.value);
   }
 
-  /** Estado → carga ciudades de ese estado. */
   function onStateChange() {
-    const estadoSel = $("#estado");
-    if (estadoSel.hidden) return;               // modo texto libre: ciudad ya es texto
-    const countryName = $("#pais").value;
-    const stateName = estadoSel.value;
-    if (!countryName || !stateName) {
-      resetCity("Selecciona primero un estado");
+    const estadoTxt = $("#estadoTexto");
+    if (!estadoTxt.hidden) return;
+    const countryCode = $("#pais").value;
+    const adminCode = $("#estado").value;
+    if (!countryCode || !adminCode) {
+      resetCity();
       return;
     }
-    loadCities(countryName, stateName);
+    loadCities(countryCode, adminCode);
   }
 
   function bindConditionals() {
@@ -740,6 +850,8 @@
     $("#progressBar").style.width = pct + "%";
     $(".progress").setAttribute("aria-valuenow", String(pct));
 
+    if (index === 1) setTimeout(initMap, 100);
+
     window.scrollTo({ top: 0, behavior: "smooth" });
     announce(`Paso ${index + 1} de ${CONFIG.steps.length}: ${CONFIG.steps[index]}`);
   }
@@ -767,7 +879,9 @@
     const aportes = many("aportes");
     const profesionVal = get("profesion");
     const ocupacionVal = get("ocupacion");
-    const estado = $("#estadoTexto").hidden ? get("estado") : get("estadoTexto");
+    const estado = $("#estadoTexto").hidden
+      ? ($("#estado").selectedOptions[0]?.textContent?.trim() || get("estado"))
+      : get("estadoTexto");
     const ciudad = $("#ciudadTexto").hidden ? get("ciudad") : get("ciudadTexto");
 
     return {
@@ -776,9 +890,12 @@
       promocion: exalumno === "Sí" ? get("promocion") : "",
       profesion: profesionVal === "otro" ? `Otro: ${get("profesionOtro")}` : getText("profesion"),
       ocupacion: ocupacionVal === "otro" ? `Otro: ${get("ocupacionOtro")}` : getText("ocupacion"),
-      pais: $("#pais").selectedOptions[0]?.dataset.es || get("pais"),
+      pais: $("#pais").selectedOptions[0]?.textContent?.trim() || get("pais"),
       estado,
       ciudad,
+      direccion: get("direccion"),
+      ubicacion_lat: get("mapLat"),
+      ubicacion_lng: get("mapLng"),
       whatsapp: `${get("whatsappCodigo")} ${get("whatsappNumero")}`.trim(),
       email: get("email"),
       frentes: frentes.map(f => f === "Otro" ? `Otro: ${get("frentesOtro")}` : f).join(", "),
@@ -860,8 +977,14 @@
     $$(".has-error").forEach((f) => f.classList.remove("has-error"));
     $$(".error").forEach((e) => e.textContent = "");
     updateCounts();
-    const ve = state.countries.find((c) => c.code === "VE");
-    if (ve) { $("#pais").value = ve.name; onCountryChange(); }   // re-dispara estados→ciudad
+    if (mapMarker && map) { map.removeLayer(mapMarker); mapMarker = null; }
+    $("#mapLat").value = ""; $("#mapLng").value = "";
+    $("#hint-map").textContent = "Toca el mapa para marcar tu ubicación o usa el botón para detectarla automáticamente.";
+    Object.values(ssInstances).forEach(s => s.reset());
+    ssInstances.estado.setDisabled(true);
+    ssInstances.ciudad.setDisabled(true);
+    ssInstances.pais.setValue("VE");
+    onCountryChange();
     showStep(0);
   }
 
@@ -893,6 +1016,22 @@
     renderChoices("disponibilidadBox", "disponibilidad", CONFIG.disponibilidad, "radio");
     renderChoices("modalidadBox", "modalidad", CONFIG.modalidad, "radio");
 
+    ssInstances.pais = new SearchableSelect($("#pais"), {
+      placeholder: "Selecciona tu país…",
+      searchPlaceholder: "Buscar país…",
+      noResults: "País no encontrado",
+    });
+    ssInstances.estado = new SearchableSelect($("#estado"), {
+      placeholder: "Selecciona primero un país",
+      searchPlaceholder: "Buscar estado o provincia…",
+      noResults: "Estado no encontrado",
+    });
+    ssInstances.ciudad = new SearchableSelect($("#ciudad"), {
+      placeholder: "Selecciona primero un estado",
+      searchPlaceholder: "Buscar ciudad…",
+      noResults: "Ciudad no encontrada",
+    });
+
     bindConditionals();
     bindNavigation();
     bindLiveValidation();
@@ -900,7 +1039,7 @@
     $("#form").addEventListener("submit", handleSubmit);
     $("#resetBtn").addEventListener("click", resetForm);
 
-    loadCountries();   // asíncrono; no bloquea el render
+    loadCountries();
     showStep(0);
   }
 

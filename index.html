@@ -10,20 +10,22 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Súmate al Gonzaga · Registro de colaboradores" />
   <meta property="og:description" content="Estamos formando técnicos para Maracaibo. Tu experiencia puede convertirse en el taller, el plano o la mentoría que un estudiante necesita. Regístrate en menos de 3 minutos." />
-  <meta property="og:image" content="https://gabylinares1996-hue.github.io/gonzaga-registro/og-image.png" />
+  <meta property="og:image" content="https://gonzaga-registro.netlify.app/og-image.png" />
   <meta property="og:locale" content="es_VE" />
 
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Súmate al Gonzaga · Registro de colaboradores" />
   <meta name="twitter:description" content="Estamos formando técnicos para Maracaibo. Regístrate como colaborador en menos de 3 minutos." />
-  <meta name="twitter:image" content="https://gabylinares1996-hue.github.io/gonzaga-registro/og-image.png" />
+  <meta name="twitter:image" content="https://gonzaga-registro.netlify.app/og-image.png" />
 
   <!-- Tipografías: Sora (display) + Inter (cuerpo). Cargadas con preconnect para acelerar el render. -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
 
+  <link rel="icon" href="favicon.ico" type="image/x-icon" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 
@@ -388,6 +390,27 @@
             <p class="error" id="err-ciudad" role="alert"></p>
           </div>
 
+          <div class="field">
+            <label class="label" for="direccion">Dirección de residencia <span class="opt">(opcional)</span></label>
+            <input class="input" id="direccion" name="direccion" type="text" maxlength="200"
+                   aria-describedby="hint-direccion" placeholder="Ej. Av. 5 de Julio, Edificio Torre Sol, Piso 3" />
+            <p class="hint" id="hint-direccion">Calle, avenida, edificio, casa, punto de referencia.</p>
+          </div>
+
+          <div class="field">
+            <label class="label">Ubicación en el mapa <span class="opt">(opcional)</span></label>
+            <div class="map-wrap">
+              <div id="map" class="map"></div>
+              <button type="button" class="btn btn--ghost btn--sm map-locate" id="mapLocateBtn" title="Usar mi ubicación actual">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+                Usar mi ubicación
+              </button>
+            </div>
+            <p class="hint" id="hint-map">Toca el mapa para marcar tu ubicación o usa el botón para detectarla automáticamente.</p>
+            <input type="hidden" id="mapLat" name="mapLat" />
+            <input type="hidden" id="mapLng" name="mapLng" />
+          </div>
+
           <div class="nav">
             <button type="button" class="btn btn--ghost" data-prev>Atrás</button>
             <button type="button" class="btn btn--primary" data-next>Continuar</button>
@@ -435,7 +458,7 @@
           <div class="step__head">
             <p class="step__count">Paso 4 de 4</p>
             <h2 class="step__title" id="t-step4">¿Cómo quieres ayudar?</h2>
-            <p class="step__sub">Marca todo lo que aplique. Después afinamos los detalles contigo.</p>
+            <p class="step__sub">Selecciona las áreas o sectores que deseas impulsar con tu apoyo.</p>
           </div>
 
           <fieldset class="field">
@@ -534,6 +557,7 @@
     </main>
   </div>
 
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="app.js" defer></script>
 </body>
 </html>
