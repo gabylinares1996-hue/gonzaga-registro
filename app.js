@@ -546,8 +546,8 @@
       const c = encodeURIComponent(countryCode), a = encodeURIComponent(adminCode);
 
       const [pplData, adm2Data] = await Promise.all([
-        fetchWithRetry(`${g}/searchJSON?country=${c}&adminCode1=${a}&featureClass=P&maxRows=1000&lang=es&username=${u}`),
-        fetchWithRetry(`${g}/searchJSON?country=${c}&adminCode1=${a}&featureCode=ADM2&maxRows=500&lang=es&username=${u}`),
+        fetchWithRetry(`${g}/searchJSON?country=${c}&adminCode1=${a}&featureClass=P&maxRows=1000&orderby=population&lang=es&username=${u}`),
+        fetchWithRetry(`${g}/searchJSON?country=${c}&adminCode1=${a}&featureCode=ADM2&maxRows=500&orderby=name&lang=es&username=${u}`),
       ]);
 
       if (gen !== cityGen) return;
