@@ -39,6 +39,7 @@
     steps: ["Datos personales", "Ubicación", "Contacto", "Colaboración"],
 
     API: {
+      countries: "https://restcountries.com/v3.1/all?fields=name,idd,cca2,translations",
       geonames: "https://secure.geonames.org",
       geonamesUser: "marialinares",
     },
@@ -434,19 +435,26 @@
 
   /* ====================== 5. APIs (países y ciudades) ====================== */
 
-  /** Carga países desde GeoNames (ISO 3166-1, nombres en español, prefijo telefónico). */
+  /**
+   * Países y prefijos telefónicos: RestCountries (tiene idd.root).
+   * Estados y municipios: GeoNames (cobertura ISO 3166-2 completa).
+   */
   async function loadCountries() {
     const dialSel = $("#whatsappCodigo");
     try {
-      const url = `${CONFIG.API.geonames}/countryInfoJSON?lang=es&username=${CONFIG.API.geonamesUser}`;
-      const data = await fetchWithRetry(url);
+      const data = await fetchWithRetry(CONFIG.API.countries);
 
-      state.countries = (data.geonames || [])
-        .map(c => ({
-          name: c.countryName || "",
-          code: c.countryCode || "",
-          dial: c.phonePrefix ? "+" + String(c.phonePrefix).split(",")[0].trim() : "",
-        }))
+      state.countries = data
+        .map(c => {
+          const dial = c.idd?.root
+            ? c.idd.root + (c.idd.suffixes?.length === 1 ? c.idd.suffixes[0] : "")
+            : "";
+          return {
+            name: c.translations?.spa?.common || c.name?.common || "",
+            code: c.cca2 || "",
+            dial,
+          };
+        })
         .filter(c => c.name && c.code)
         .sort((a, b) => a.name.localeCompare(b.name, "es"));
     } catch (err) {
