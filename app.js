@@ -520,12 +520,7 @@
     ssInstances.estado.setPlaceholder("Selecciona tu estado…");
   }
 
-  /**
-   * Carga localidades desde GeoNames combinando dos fuentes en paralelo:
-   * - featureClass=P  → ciudades y centros poblados (hasta 1000)
-   * - featureCode=ADM2 → municipios (hasta 500)
-   * Los resultados se fusionan, deduplicán y ordenan alfabéticamente.
-   */
+  /** Carga municipios (ADM2) del estado seleccionado desde GeoNames. */
   async function loadCities(countryCode, adminCode) {
     const txt = $("#ciudadTexto"), hint = $("#hint-ciudad");
     const gen = ++cityGen;
@@ -534,7 +529,7 @@
     ssInstances.ciudad.show();
     ssInstances.ciudad.setOptions([]);
     ssInstances.ciudad.setDisabled(true);
-    ssInstances.ciudad.setPlaceholder("Cargando ciudades…");
+    ssInstances.ciudad.setPlaceholder("Cargando municipios…");
     $("#ciudad").setAttribute("required", "");
     hint.textContent = "";
 
@@ -545,36 +540,32 @@
       const g = CONFIG.API.geonames, u = CONFIG.API.geonamesUser;
       const c = encodeURIComponent(countryCode), a = encodeURIComponent(adminCode);
 
-      const [pplData, adm2Data] = await Promise.all([
-        fetchWithRetry(`${g}/searchJSON?country=${c}&adminCode1=${a}&featureClass=P&maxRows=1000&orderby=population&lang=es&username=${u}`),
-        fetchWithRetry(`${g}/searchJSON?country=${c}&adminCode1=${a}&featureCode=ADM2&maxRows=500&orderby=name&lang=es&username=${u}`),
-      ]);
+      const data = await fetchWithRetry(
+        `${g}/searchJSON?country=${c}&adminCode1=${a}&featureCode=ADM2&maxRows=500&orderby=name&lang=es&username=${u}`
+      );
 
       if (gen !== cityGen) return;
 
       const seen = new Set();
-      const cities = [
-        ...(pplData.geonames || []),
-        ...(adm2Data.geonames || []),
-      ]
+      const cities = (data.geonames || [])
         .map(place => place.toponymName || place.name)
         .filter(n => n && !seen.has(n) && seen.add(n))
         .sort((a, b) => a.localeCompare(b, "es"));
 
-      if (!cities.length) throw new Error("sin ciudades");
+      if (!cities.length) throw new Error("sin municipios");
       state.citiesCache[key] = cities;
       fillCities(cities);
     } catch (err) {
       if (gen !== cityGen) return;
-      console.warn("API de ciudades no disponible, usando texto libre:", err);
-      enableCityFreeText("No pudimos cargar las ciudades. Escribe tu ciudad.");
+      console.warn("API de municipios no disponible, usando texto libre:", err);
+      enableCityFreeText("No pudimos cargar los municipios. Escribe tu municipio.");
     }
   }
 
   function fillCities(cities) {
     ssInstances.ciudad.setOptions(cities.map(c => ({ value: c, text: c })));
     ssInstances.ciudad.setDisabled(false);
-    ssInstances.ciudad.setPlaceholder("Selecciona tu ciudad…");
+    ssInstances.ciudad.setPlaceholder("Selecciona tu municipio…");
   }
 
   function resetCity() {
@@ -1045,8 +1036,8 @@
     });
     ssInstances.ciudad = new SearchableSelect($("#ciudad"), {
       placeholder: "Selecciona primero un estado",
-      searchPlaceholder: "Buscar ciudad…",
-      noResults: "Ciudad no encontrada",
+      searchPlaceholder: "Buscar municipio…",
+      noResults: "Municipio no encontrado",
     });
 
     bindConditionals();
