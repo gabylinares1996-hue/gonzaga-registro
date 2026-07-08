@@ -39,7 +39,7 @@
     steps: ["Datos personales", "Ubicación", "Contacto", "Colaboración"],
 
     API: {
-      countries: "https://restcountries.com/v3.1/all?fields=name,idd,cca2,translations",
+      codes:   "https://countriesnow.space/api/v0.1/countries/codes",
       geonames: "https://secure.geonames.org",
       geonamesUser: "marialinares",
     },
@@ -436,25 +436,31 @@
   /* ====================== 5. APIs (países y ciudades) ====================== */
 
   /**
-   * Países y prefijos telefónicos: RestCountries (tiene idd.root).
-   * Estados y municipios: GeoNames (cobertura ISO 3166-2 completa).
+   * Carga países combinando dos APIs en paralelo:
+   * - GeoNames  → nombres en español + código ISO (countryInfoJSON)
+   * - CountriesNow → prefijos telefónicos (countries/codes)
+   * Los resultados se unen por código ISO alpha-2.
    */
   async function loadCountries() {
     const dialSel = $("#whatsappCodigo");
     try {
-      const data = await fetchWithRetry(CONFIG.API.countries);
+      const [geoData, codesData] = await Promise.all([
+        fetchWithRetry(`${CONFIG.API.geonames}/countryInfoJSON?lang=es&username=${CONFIG.API.geonamesUser}`),
+        fetchWithRetry(CONFIG.API.codes),
+      ]);
 
-      state.countries = data
-        .map(c => {
-          const dial = c.idd?.root
-            ? c.idd.root + (c.idd.suffixes?.length === 1 ? c.idd.suffixes[0] : "")
-            : "";
-          return {
-            name: c.translations?.spa?.common || c.name?.common || "",
-            code: c.cca2 || "",
-            dial,
-          };
-        })
+      // Mapa ISO → prefijo telefónico
+      const dialMap = {};
+      (codesData.data || []).forEach(c => {
+        if (c.code && c.dial_code) dialMap[c.code] = c.dial_code;
+      });
+
+      state.countries = (geoData.geonames || [])
+        .map(c => ({
+          name: c.countryName || "",
+          code: c.countryCode || "",
+          dial: dialMap[c.countryCode] || "",
+        }))
         .filter(c => c.name && c.code)
         .sort((a, b) => a.name.localeCompare(b.name, "es"));
     } catch (err) {
