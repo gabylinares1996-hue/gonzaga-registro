@@ -481,7 +481,7 @@
     state.countries
       .filter(c => c.dial)
       .forEach(c => {
-        dialSel.appendChild(el("option", { value: c.dial, "data-code": c.code }, `${c.name} (${c.dial})`));
+        dialSel.appendChild(el("option", { value: c.dial, "data-code": c.code }, `${countryFlag(c.code)} ${c.name} (${c.dial})`));
       });
 
     ssInstances.pais.setValue("VE");
